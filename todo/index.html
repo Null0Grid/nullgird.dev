@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>todo · Null</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#0a0a0f;--panel:#12141c;--line:#262a3a;--fg:#e4e8f2;--muted:#8b92a8;--cyan:#00e5ff;--pink:#ff2e88;--green:#39ff88;--purple:#b48cff;--red:#ff3b4e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif;position:relative}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);z-index:3}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 24px;border-bottom:1px solid var(--line)}
+header a{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font:400 15px Silkscreen,monospace;letter-spacing:.08em}
+.tag{font:500 12px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--pink)}
+main{max-width:980px;margin:0 auto;padding:36px 20px 80px}
+.eyebrow{font:500 13px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--pink);margin:0 0 8px}
+h1{margin:0;font:400 clamp(30px,6vw,52px)/1.05 Silkscreen,monospace;letter-spacing:.02em}
+h1 .sl{color:var(--cyan);text-shadow:0 0 18px rgba(255,46,136,.55)}
+.sub{color:var(--muted);margin:10px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font:400 28px/1.1 Silkscreen,monospace}
+.stat span{font:500 12px "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.stat.c b{color:var(--cyan)}.stat.g b{color:var(--green)}.stat.p b{color:var(--pink)}
+.bar{height:10px;border-radius:6px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));box-shadow:0 0 14px rgba(0,229,255,.5)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:22px 0 8px}
+.tools label{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px;cursor:pointer}
+.tools input{accent-color:var(--cyan)}
+.now{font:500 13px "JetBrains Mono",monospace;color:var(--fg)}
+.now em{font-style:normal;color:var(--pink)}
+details.stage{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+details.stage[open]{border-color:#33384d}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 18px}
+summary::-webkit-details-marker{display:none}
+summary h2{margin:0;font:400 16px Silkscreen,monospace;letter-spacing:.06em}
+summary h2::before{content:"▸ ";color:var(--cyan)}
+details[open] summary h2::before{content:"▾ "}
+.meta{font:500 12px "JetBrains Mono",monospace;color:var(--muted);white-space:nowrap}
+.mini{display:block;height:3px;background:var(--line);margin-top:8px;border-radius:2px;grid-column:1/-1;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--green)}
+ol{list-style:none;margin:0;padding:0 0 6px}
+li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;padding:12px 18px;border-top:1px solid var(--line)}
+li .n{font:500 13px "JetBrains Mono",monospace;color:var(--muted);padding-top:2px}
+li .t{font-weight:600}
+li .w,li .x{color:var(--muted);font-size:13.5px;margin-top:2px}
+li .w::before{content:"done when · ";color:#5d6479;font-family:"JetBrains Mono",monospace;font-size:12px}
+li .x::before{content:"note · ";color:#5d6479;font-family:"JetBrains Mono",monospace;font-size:12px}
+li.Done .t{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(57,255,136,.5)}
+.pill{font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.06em;padding:3px 9px;border-radius:999px;border:1px solid;white-space:nowrap;height:fit-content}
+.p-Done{color:var(--green);border-color:rgba(57,255,136,.45);background:rgba(57,255,136,.08)}
+.p-Next{color:var(--cyan);border-color:rgba(0,229,255,.5);background:rgba(0,229,255,.08)}
+.p-In-progress{color:var(--pink);border-color:rgba(255,46,136,.55);background:rgba(255,46,136,.1)}
+.p-To-do{color:var(--muted);border-color:var(--line)}
+.p-Optional{color:var(--purple);border-color:rgba(180,140,255,.45)}
+.p-Skip{color:var(--red);border-color:rgba(255,59,78,.45)}
+.h{display:block;text-align:right;font:500 11.5px "JetBrains Mono",monospace;color:#5d6479;margin-top:6px}
+body.hide-done li.Done{display:none}
+body.hide-done details.stage.all-done{display:none}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;border-top:1px solid var(--line)}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}li{grid-template-columns:34px 1fr}li>div:last-child{grid-column:2;display:flex;gap:10px;align-items:center}li .h{margin:0}}
+</style>
+</head><body>
+<header>
+  <a href="/" aria-label="Null home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#08090c" stroke="#262a3a"/><path d="M14.5 6h3l-4 20h-3zM21.5 6h3l-4 20h-3z" fill="#00e8ff" style="filter:drop-shadow(0 0 2px #ff2e88)"/></svg>NULL</a>
+  <span class="tag">UNLISTED · /TODO</span>
+</header>
+<main>
+  <p class="eyebrow">THE NEW NULL OS · 0.1 "TEMPEST"</p>
+  <h1>Road to <span class="sl">v1.0</span></h1>
+  <p class="sub">Every step from a bare Linux From Scratch build to a shippable OS, in the order they get done.</p>
+  <div class="stats">
+    <div class="stat g"><b id="s-done">0</b><span>done</span></div>
+    <div class="stat"><b id="s-left">0</b><span>to go</span></div>
+    <div class="stat c"><b id="s-pct">0%</b><span>progress</span></div>
+    <div class="stat p"><b id="s-hours">0</b><span>hours left</span></div>
+  </div>
+  <div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="bar-fill" style="width:0"></i></div>
+  <div class="tools">
+    <div class="now" id="now"></div>
+    <label><input type="checkbox" id="hide"> hide done</label>
+  </div>
+  <div id="stages"></div>
+</main>
+<footer><span id="synced"></span> · © NULL LABS. All rights reserved.</footer>
+<script>
+var DATA = {"synced": "2026-12-04", "items": [{"step": 1, "stage": "1 Done", "task": "LFS 13.1 (systemd) built and booting", "status": "Done", "done_when": "nullos boots its own 7.1.8 kernel", "notes": "Boots from its own GRUB since step 21", "hours": null}, {"step": 2, "stage": "1 Done", "task": "Networking: systemd-networkd DHCP with fixed DNS", "status": "Done", "done_when": "Ping and DNS work after a reboot", "notes": "Fixed the VirtualBox IPv6 DNS relay", "hours": null}, {"step": 3, "stage": "1 Done", "task": "BLFS basics: CA certs, wget, curl, Git, OpenSSH, sudo", "status": "Done", "done_when": "git clone over HTTPS works", "notes": null, "hours": null}, {"step": 4, "stage": "1 Done", "task": "admin user with sudo; root SSH login off", "status": "Done", "done_when": "ssh admin@ works, root is refused", "notes": null, "hours": null}, {"step": 5, "stage": "1 Done", "task": "Ownership and setuid audit (UID 101 fix)", "status": "Done", "done_when": "No files owned by deleted users", "notes": null, "hours": null}, {"step": 6, "stage": "1 Done", "task": "Kernel rebuilt with nftables", "status": "Done", "done_when": "sudo nft list ruleset works", "notes": "Old kernel kept as .old", "hours": null}, {"step": 7, "stage": "1 Done", "task": "Firewall: default deny inbound, loads at boot", "status": "Done", "done_when": "nftables.service active after reboot", "notes": "Allows SSH, ping, DHCP", "hours": null}, {"step": 8, "stage": "1 Done", "task": "LLMNR and mDNS turned off", "status": "Done", "done_when": "resolvectl shows -LLMNR -mDNS", "notes": null, "hours": null}, {"step": 9, "stage": "1 Done", "task": "zsh login shell, Neon Lab prompt, /etc/bashrc", "status": "Done", "done_when": "echo $SHELL is /bin/zsh; root prompt is red", "notes": null, "hours": null}, {"step": 10, "stage": "1 Done", "task": "null v0.3: install, upgrade, remove, dependencies", "status": "Done", "done_when": "nftables and zsh installed by null", "notes": null, "hours": null}, {"step": 11, "stage": "2 Quick wins", "task": "Backups: snapshot routine and /etc kept in git", "status": "Done", "done_when": "A snapshot before every big change", "notes": "Before any risky change from here on", "hours": 0.25}, {"step": 12, "stage": "2 Quick wins", "task": "Finish BLFS profile.d scripts (umask, locale, readline)", "status": "Done", "done_when": "New logins get umask 022 and a UTF-8 locale", "notes": null, "hours": 0.25}, {"step": 13, "stage": "2 Quick wins", "task": "Time sync with systemd-timesyncd", "status": "Done", "done_when": "timedatectl says the clock is synchronized", "notes": null, "hours": 0.1}, {"step": 14, "stage": "2 Quick wins", "task": "Cap the journal size", "status": "Done", "done_when": "journald.conf has SystemMaxUse set", "notes": null, "hours": 0.1}, {"step": 15, "stage": "2 Quick wins", "task": "sysctl hardening", "status": "Done", "done_when": "kptr_restrict, dmesg_restrict, rp_filter, syncookies set at boot", "notes": null, "hours": 0.15}, {"step": 16, "stage": "2 Quick wins", "task": "Pin release-monitoring IDs where null update fails", "status": "Done", "done_when": "sudo null update shows no lookup failed", "notes": "Fixed in null v0.3.1-0.3.2: all 20 recipes pinned, retries added", "hours": 0.25}, {"step": 17, "stage": "2 Quick wins", "task": "/etc/os-release and lsb-release for nullos", "status": "Done", "done_when": "fastfetch and os-release say nullos", "notes": "NAME, ID, VERSION, HOME_URL", "hours": 0.1}, {"step": 18, "stage": "2 Quick wins", "task": "Login banner and message of the day", "status": "Done", "done_when": "Null branding at the console login", "notes": null, "hours": 0.1}, {"step": 19, "stage": "2 Quick wins", "task": "Version numbering and release name", "status": "Done", "done_when": "Version shown in os-release", "notes": "0.1 \"Tempest\"; each release named after a classic arcade game", "hours": 0.1}, {"step": 20, "stage": "3 Boot on its own", "task": "fstab and boot entry by UUID", "status": "Done", "done_when": "Still boots when disks change order", "notes": "fstab by UUID, own 2 GB /swapfile", "hours": 0.5}, {"step": 21, "stage": "3 Boot on its own", "task": "nullos's own GRUB, no longer relying on Debian", "status": "Done", "done_when": "Boots with the Debian disk removed", "notes": "GRUB 2.14 built through null; menu has a fallback to the .old kernel", "hours": 1}, {"step": 22, "stage": "4 null v0.4", "task": "v0.4: app bundles and revert", "status": "Done", "done_when": "Install, upgrade and revert an app such as Neovim", "notes": "So the desktop builds can be tracked and rolled back", "hours": 2}, {"step": 23, "stage": "5 PAM + SSH", "task": "Linux-PAM, then rebuild shadow, systemd, sudo, OpenSSH with it", "status": "In progress", "done_when": "Login, sudo and SSH all work through PAM", "notes": "Done: Linux-PAM 1.7.2, shadow, sudo, OpenSSH (all via null). Left: systemd rebuild with PAM", "hours": 2}, {"step": 24, "stage": "5 PAM + SSH", "task": "SSH key-only login", "status": "To do", "done_when": "PasswordAuthentication no; key login works", "notes": "Do this after your key is on nullos", "hours": 0.5}, {"step": 25, "stage": "6 Desktop", "task": "Recipes for the desktop packages", "status": "To do", "done_when": "The desktop installs through null, not by hand", "notes": "Write each recipe as you reach the package below", "hours": 4}, {"step": 26, "stage": "6 Desktop", "task": "Graphics: libdrm and Mesa (with Vulkan)", "status": "To do", "done_when": "glxinfo or vulkaninfo shows the GPU", "notes": null, "hours": 4}, {"step": 27, "stage": "6 Desktop", "task": "Wayland, wayland-protocols, Xwayland", "status": "To do", "done_when": "Wayland libraries installed", "notes": null, "hours": 1}, {"step": 28, "stage": "6 Desktop", "task": "Desktop services: D-Bus session, polkit, UPower, udisks", "status": "To do", "done_when": "USB drives mount, battery shows", "notes": "Plasma and the login screen need these", "hours": 3}, {"step": 29, "stage": "6 Desktop", "task": "Audio: PipeWire and WirePlumber", "status": "To do", "done_when": "Sound plays", "notes": null, "hours": 2}, {"step": 30, "stage": "6 Desktop", "task": "NetworkManager, Wi-Fi and Bluetooth (BlueZ)", "status": "To do", "done_when": "Joins Wi-Fi and pairs a device", "notes": "Replaces the networkd setup", "hours": 2}, {"step": 31, "stage": "6 Desktop", "task": "Fonts: Noto, emoji, a monospace and your UI font", "status": "To do", "done_when": "No missing-glyph boxes", "notes": null, "hours": 1}, {"step": 32, "stage": "6 Desktop", "task": "Qt 6", "status": "To do", "done_when": "Qt 6 installed", "notes": "The biggest single build", "hours": 8}, {"step": 33, "stage": "6 Desktop", "task": "KDE Frameworks 6", "status": "To do", "done_when": "All frameworks installed", "notes": null, "hours": 7}, {"step": 34, "stage": "6 Desktop", "task": "Plasma 6 (Wayland) and SDDM login screen", "status": "To do", "done_when": "Log in to Plasma from SDDM", "notes": null, "hours": 8}, {"step": 35, "stage": "6 Desktop", "task": "Konsole, and Null File as the file manager", "status": "To do", "done_when": "Both open from the menu", "notes": null, "hours": 1}, {"step": 36, "stage": "7 Neon Lab look", "task": "Neon Lab Plasma colour scheme and global theme", "status": "To do", "done_when": "Theme applies in one click", "notes": null, "hours": 2}, {"step": 37, "stage": "7 Neon Lab look", "task": "Juxtopposed-style layout: panels and widgets", "status": "To do", "done_when": "Matches your reference screenshots", "notes": null, "hours": 2}, {"step": 38, "stage": "7 Neon Lab look", "task": "Your wallpapers", "status": "To do", "done_when": "Wallpapers set by default", "notes": null, "hours": 0.5}, {"step": 39, "stage": "7 Neon Lab look", "task": "NullLine icon sets (Focus, Fun, Whiteout)", "status": "To do", "done_when": "Each mode uses its own icons", "notes": null, "hours": 1.5}, {"step": 40, "stage": "7 Neon Lab look", "task": "Desktop files, folders and shortcuts", "status": "To do", "done_when": "Icons on the desktop on first login", "notes": null, "hours": 0.5}, {"step": 41, "stage": "7 Neon Lab look", "task": "Start-menu button with the Null mark", "status": "Optional", "done_when": "Null mark shows in the panel", "notes": null, "hours": 0.5}, {"step": 42, "stage": "7 Neon Lab look", "task": "Konsole profile and prompt with the Null mark", "status": "To do", "done_when": "Prompt uses the Null mark separator", "notes": null, "hours": 0.5}, {"step": 43, "stage": "7 Neon Lab look", "task": "fastfetch with the Null logo", "status": "To do", "done_when": "fastfetch shows the Null logo", "notes": null, "hours": 0.5}, {"step": 44, "stage": "8 Apps + sandbox", "task": "v0.5: bubblewrap sandbox and permissions", "status": "To do", "done_when": "A sandboxed app can't read ~/.ssh", "notes": "Before any third-party apps go on", "hours": 4}, {"step": 45, "stage": "8 Apps + sandbox", "task": "v0.6: channels and auto-refresh", "status": "To do", "done_when": "A timer checks for updates on its own", "notes": null, "hours": 2}, {"step": 46, "stage": "8 Apps + sandbox", "task": "Flatpak and Flathub", "status": "To do", "done_when": "A Flathub app installs and runs", "notes": null, "hours": 1}, {"step": 47, "stage": "8 Apps + sandbox", "task": "Null//Short built in", "status": "To do", "done_when": "Arrow codes launch apps", "notes": null, "hours": 1}, {"step": 48, "stage": "8 Apps + sandbox", "task": "Null Grid browser", "status": "To do", "done_when": "Opens as the default browser", "notes": null, "hours": 1}, {"step": 49, "stage": "8 Apps + sandbox", "task": "Browser picker step", "status": "To do", "done_when": "Picks install the chosen browsers", "notes": null, "hours": 1}, {"step": 50, "stage": "8 Apps + sandbox", "task": "App picker (Minimal or Full) through null", "status": "To do", "done_when": "Picked apps install with null", "notes": null, "hours": 1.5}, {"step": 51, "stage": "8 Apps + sandbox", "task": "NULL // PLAY as an optional install", "status": "To do", "done_when": "Installs from the picker", "notes": null, "hours": 1}, {"step": 52, "stage": "9 Real hardware", "task": "linux-firmware and CPU microcode", "status": "To do", "done_when": "dmesg shows microcode loaded, no missing firmware", "notes": null, "hours": 1}, {"step": 53, "stage": "9 Real hardware", "task": "Kernel config for real hardware", "status": "To do", "done_when": "Network, display and USB work on a real PC", "notes": "NVMe, USB, common NICs, Wi-Fi, GPU, sound", "hours": 3}, {"step": 54, "stage": "9 Real hardware", "task": "initramfs", "status": "To do", "done_when": "Boots through the initramfs", "notes": "Needed for disk encryption and the live ISO", "hours": 1.5}, {"step": 55, "stage": "9 Real hardware", "task": "UEFI boot (GRUB EFI, EFI partition, efibootmgr)", "status": "To do", "done_when": "Boots in VirtualBox with EFI turned on", "notes": "Most real PCs need this", "hours": 2}, {"step": 56, "stage": "9 Real hardware", "task": "SDDM, GRUB and Plymouth themes", "status": "To do", "done_when": "Glitch boot and CRT-collapse shutdown", "notes": "Plymouth needs the initramfs", "hours": 2}, {"step": 57, "stage": "9 Real hardware", "task": "Full-disk encryption (LUKS) option", "status": "Optional", "done_when": "Encrypted install boots with a passphrase", "notes": null, "hours": 2}, {"step": 58, "stage": "9 Real hardware", "task": "Suspend, resume and laptop power", "status": "Optional", "done_when": "Lid close and wake work on a laptop", "notes": null, "hours": 1}, {"step": 59, "stage": "10 Ship prep", "task": "v0.7: adopt the hand-built base packages", "status": "To do", "done_when": "Every base package has a file list", "notes": "So every package on the ISO can be updated", "hours": 3}, {"step": 60, "stage": "10 Ship prep", "task": "v1.0: signed prebuilt packages and a package server", "status": "To do", "done_when": "A fresh install updates without compiling", "notes": "Keep the signing key offline", "hours": 4}, {"step": 61, "stage": "10 Ship prep", "task": "Clean up build leftovers, strip debug symbols, check size", "status": "To do", "done_when": "/tools gone; du -sh / noted", "notes": "Kernel source no longer needed after the hardware stage", "hours": 1}, {"step": 62, "stage": "10 Ship prep", "task": "First-boot setup: user, password, timezone, keyboard", "status": "To do", "done_when": "No default password ships", "notes": "The ISO must not ship a default password", "hours": 3}, {"step": 63, "stage": "10 Ship prep", "task": "Scripted rebuild of the whole OS", "status": "To do", "done_when": "One script rebuilds nullos from source", "notes": "Makes every release repeatable", "hours": 5}, {"step": 64, "stage": "10 Ship prep", "task": "Live ISO (BIOS and UEFI)", "status": "To do", "done_when": "Boots in VirtualBox and from a USB stick", "notes": null, "hours": 4}, {"step": 65, "stage": "10 Ship prep", "task": "Installer (Calamares)", "status": "To do", "done_when": "Installs to a blank disk end to end", "notes": null, "hours": 4}, {"step": 66, "stage": "11 Testing", "task": "Boot tests: VirtualBox BIOS and UEFI, QEMU, real hardware", "status": "To do", "done_when": "Boots on all four", "notes": null, "hours": 2}, {"step": 67, "stage": "11 Testing", "task": "Install from the ISO, then upgrade with null", "status": "To do", "done_when": "Upgrade to the next version works", "notes": null, "hours": 2}, {"step": 68, "stage": "11 Testing", "task": "Security check: open ports, setuid list, Lynis audit", "status": "To do", "done_when": "No unexpected listening ports", "notes": null, "hours": 1.5}, {"step": 69, "stage": "11 Testing", "task": "One week as your daily driver", "status": "To do", "done_when": "No blockers left open", "notes": "Last check before anything is public. Plus a week of calendar time", "hours": 0}, {"step": 70, "stage": "12 Release", "task": "GPL source release for everything shipped", "status": "To do", "done_when": "Sources, patches and build scripts published", "notes": "Required before handing out the ISO", "hours": 2}, {"step": 71, "stage": "12 Release", "task": "License notices on the system", "status": "To do", "done_when": "/usr/share/licenses filled", "notes": null, "hours": 0.5}, {"step": 72, "stage": "12 Release", "task": "README and user guide", "status": "To do", "done_when": "A new user can install and update", "notes": null, "hours": 1.5}, {"step": 73, "stage": "12 Release", "task": "Keep the LFS build notes current", "status": "To do", "done_when": "Notes match the shipped build", "notes": null, "hours": 0.5}, {"step": 74, "stage": "12 Release", "task": "Release notes", "status": "To do", "done_when": "Changelog for v1.0", "notes": null, "hours": 0.5}, {"step": 75, "stage": "12 Release", "task": "ISO sha256 and GPG signature", "status": "To do", "done_when": "Checksum and signature published with the ISO", "notes": null, "hours": 0.25}, {"step": 76, "stage": "12 Release", "task": "Downloads on GitHub Releases and a nullgrid.dev page", "status": "To do", "done_when": "Linked from Spine", "notes": null, "hours": 0.5}, {"step": 77, "stage": "12 Release", "task": "Tag v1.0 and publish", "status": "To do", "done_when": "ISO downloadable", "notes": null, "hours": 0.25}]};
+(function(){
+  var items = DATA.items, stages = [], by = {};
+  items.forEach(function(i){ if(!by[i.stage]){ by[i.stage] = []; stages.push(i.stage); } by[i.stage].push(i); });
+  var done = items.filter(function(i){return i.status==="Done"}).length;
+  var opt = items.filter(function(i){return i.status==="Optional"||i.status==="Skip"}).length;
+  var counted = items.length - opt;
+  var hours = items.reduce(function(s,i){return s + ((i.status!=="Done"&&i.status!=="Optional"&&i.status!=="Skip"&&i.hours)||0)},0);
+  var pct = Math.round(done / counted * 100);
+  document.getElementById("s-done").textContent = done;
+  document.getElementById("s-left").textContent = counted - done;
+  document.getElementById("s-pct").textContent = pct + "%";
+  document.getElementById("s-hours").textContent = Math.round(hours);
+  document.getElementById("bar-fill").style.width = pct + "%";
+  document.getElementById("bar").setAttribute("aria-valuenow", pct);
+  var current = items.filter(function(i){return i.status==="In progress"||i.status==="Next"});
+  document.getElementById("now").innerHTML = current.length
+    ? "now: " + current.map(function(i){return "<em>" + i.step + "</em> " + esc(i.task)}).join(" · ") : "";
+  document.getElementById("synced").textContent = "snapshot " + DATA.synced;
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]}) }
+  var html = "";
+  stages.forEach(function(st){
+    var list = by[st], d = list.filter(function(i){return i.status==="Done"}).length;
+    var live = list.some(function(i){return i.status==="In progress"||i.status==="Next"});
+    var h = list.reduce(function(s,i){return s + ((i.status!=="Done"&&i.status!=="Optional"&&i.hours)||0)},0);
+    var name = st.replace(/^\d+\s+/, "");
+    html += '<details class="stage' + (d===list.length?' all-done':'') + '"' + (live?' open':'') + '><summary>'
+      + '<h2>' + esc(st.match(/^\d+/)[0]) + ' · ' + esc(name) + '</h2>'
+      + '<span class="meta">' + d + '/' + list.length + (h ? ' · ~' + (Math.round(h*10)/10) + ' h' : '') + '</span>'
+      + '<span class="mini"><i style="width:' + Math.round(d/list.length*100) + '%"></i></span></summary><ol>';
+    list.forEach(function(i){
+      html += '<li class="' + esc(i.status) + '"><span class="n">' + i.step + '</span><div>'
+        + '<div class="t">' + esc(i.task) + '</div>'
+        + (i.done_when ? '<div class="w">' + esc(i.done_when) + '</div>' : '')
+        + (i.notes ? '<div class="x">' + esc(i.notes) + '</div>' : '')
+        + '</div><div><span class="pill p-' + esc(i.status.replace(/\s+/g,"-")) + '">' + esc(i.status.toLowerCase()) + '</span>'
+        + (i.hours && i.status!=="Done" ? '<span class="h">~' + i.hours + ' h</span>' : '') + '</div></li>';
+    });
+    html += '</ol></details>';
+  });
+  document.getElementById("stages").innerHTML = html;
+  var hide = document.getElementById("hide");
+  try { hide.checked = localStorage.getItem("null-todo-hide") === "1"; } catch(e) {}
+  function apply(){ document.body.classList.toggle("hide-done", hide.checked); try { localStorage.setItem("null-todo-hide", hide.checked ? "1" : "0"); } catch(e) {} }
+  hide.addEventListener("change", apply); apply();
+})();
+</script>
+</body></html>
