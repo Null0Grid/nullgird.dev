@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Build Log · Null</title>
-<meta name="description" content="Session-by-session build log of the new Null OS, built from bare-bones Linux with Linux From Scratch.">
+<meta name="description" content="A build log: writing up each session of building an operating system from scratch with Linux From Scratch.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://nullgrid.dev/og-share.png">
 <meta property="og:site_name" content="Null">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 html { -webkit-text-size-adjust: 100%; }
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -727,69 +727,56 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
 .fam-head a { font-size: 14px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .foot-copy { font: 400 12px var(--f-display); letter-spacing: .08em; color: var(--fg); }
-/* Build log (blog.html) */
-.log-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
-@media (max-width: 960px) { .log-layout { grid-template-columns: 1fr; } .log-side { order: -1; } }
-.log-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.log-stats div { padding: 16px 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
-.log-stats b { display: block; font: 400 22px var(--f-display); color: var(--cyan); letter-spacing: .02em; }
-.log-stats span { font: 12px var(--f-mono); color: var(--muted); }
-.posts { display: grid; gap: 28px; min-width: 0; }
-.post { min-width: 0; padding: 26px 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; position: relative; scroll-margin-top: 20px; display: grid; gap: 14px; }
-.post::before { content: ""; position: absolute; inset: -1px -1px auto; height: 2px; border-radius: 12px 12px 0 0; background: linear-gradient(90deg, var(--pink), var(--cyan)); }
-.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font: 12px var(--f-mono); color: var(--muted); letter-spacing: .04em; }
-.post-meta .num { color: var(--pink); font-weight: 500; }
-.post-meta .tg { padding: 1px 7px; border: 1px solid var(--line); border-radius: 4px; }
-.post-meta .tg.ok { color: var(--green); border-color: currentColor; }
-.post-meta .tg.plan { color: var(--amber); border-color: currentColor; }
-.post h2 { font-size: clamp(20px, 2.6vw, 26px); }
-.post h2 a { color: inherit; text-decoration: none; }
-.post h2 a:hover { color: var(--cyan); }
-.post > p { margin: 0; color: var(--muted); max-width: 70ch; }
-.post > p strong, .post li strong { color: var(--fg); font-weight: 600; }
-.post h3 { margin: 6px 0 0; font: 500 12px var(--f-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--green); }
-.post ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-.post ul li { display: grid; grid-template-columns: 22px 1fr; color: var(--muted); font-size: 15px; }
-.post ul li::before { content: "//"; font: 500 12px/1.9 var(--f-mono); color: var(--pink); }
-.post code { font: 13px var(--f-mono); color: var(--fg); background: var(--panel-2); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
-.fix { display: grid; gap: 8px; padding: 14px 16px; background: var(--bg); border: 1px solid var(--line); border-left: 3px solid var(--red); border-radius: 8px; min-width: 0; }
-.fix .bug { font: 500 13px var(--f-mono); color: var(--red); }
-.fix p { margin: 0; color: var(--muted); font-size: 15px; }
-.fix .code pre { padding-right: 16px; }
-.fix .code { background: var(--panel); }
-.tbl.mini table { min-width: 420px; font-size: 13px; }
-.tbl.mini td { font-family: var(--f-mono); }
-.tbl.mini td:first-child { font-family: var(--f-body); }
-.bt-says { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 14px; background: rgba(255, 181, 71, .06); border: 1px dashed rgba(255, 181, 71, .55); border-radius: 10px; }
-.bt-says svg { width: 44px; height: 44px; }
-.bt-says p { margin: 0; font: 13px/1.55 var(--f-mono); color: var(--fg); }
-.bt-says p b { display: block; color: var(--amber); font-weight: 500; font-size: 11px; letter-spacing: .1em; }
-/* Sidebar */
-.log-side { display: grid; gap: 20px; position: sticky; top: 20px; min-width: 0; }
-@media (max-width: 960px) { .log-side { position: static; } }
-.bt-card { display: grid; justify-items: center; gap: 12px; padding: 22px 20px; background: radial-gradient(120% 90% at 50% 0%, rgba(255, 181, 71, .12), transparent 60%), var(--panel); border: 1px solid var(--line); border-radius: 12px; text-align: center; }
-.bt-card .bt-big { width: 120px; height: 120px; filter: drop-shadow(0 0 14px rgba(255, 181, 71, .35)); }
-.bt-card .who { font: 400 16px var(--f-display); letter-spacing: .08em; color: var(--amber); }
-.bt-card .role { font: 12px var(--f-mono); color: var(--muted); margin-top: -8px; }
-.bt-card .bubble { position: relative; padding: 10px 12px; background: var(--bg); border: 2px solid var(--amber); font: 13px/1.45 var(--f-mono); color: var(--fg); text-align: left; min-height: 3.2em; }
-.bt-card .bubble::before { content: ""; position: absolute; left: 50%; top: -10px; width: 14px; height: 9px; margin-left: -7px; background: var(--amber); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.bt-card .stat { display: flex; align-items: center; gap: 8px; font: 11px var(--f-mono); color: var(--green); letter-spacing: .06em; }
-.bt-card .stat i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
-.side-box { padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; display: grid; gap: 10px; }
-.side-box h3 { margin: 0; font: 500 11px var(--f-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
-.side-box ol, .side-box ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; }
-.side-box ol a { display: grid; grid-template-columns: 30px 1fr; color: var(--fg); text-decoration: none; padding: 4px 0; }
-.side-box ol a span { font: 12px/1.7 var(--f-mono); color: var(--pink); }
-.side-box ol a:hover { color: var(--cyan); }
-.side-box ul li { color: var(--muted); display: grid; grid-template-columns: 18px 1fr; }
-.side-box ul li::before { content: "▢"; color: var(--amber); font-size: 12px; line-height: 1.8; }
-.bt-eye { transform-box: fill-box; }
-@media (prefers-reduced-motion: no-preference) {
-  .bt-scan { animation: btscan 3.2s steps(6) infinite; }
-  @keyframes btscan { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
-  .bt-led { animation: btled 1.6s steps(2) infinite; }
-  @keyframes btled { 50% { opacity: .25; } }
-}
+/* Build log (blog.html): article layout */
+.blog { max-width: 780px; margin: 0 auto; padding: 48px max(16px, env(safe-area-inset-left, 0px)) 72px; }
+.blog-head { display: grid; gap: 12px; padding-bottom: 24px; border-bottom: 4px solid var(--fg); }
+.blog-head h1 { font-size: clamp(34px, 6vw, 56px); text-shadow: none; }
+.blog-head p { margin: 0; color: var(--muted); font: 19px/1.55 "Newsreader", Georgia, serif; }
+.byline { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+.byline svg { width: 36px; height: 36px; flex: none; }
+.entry { padding: 48px 0 56px; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+.art-head { display: grid; gap: 14px; margin-bottom: 26px; }
+.headline { margin: 0; font: 700 clamp(30px, 5.4vw, 50px)/1.08 var(--f-body); letter-spacing: -.01em; text-wrap: balance; }
+.headline a { color: var(--fg); text-decoration: none; }
+.headline a:hover { color: var(--cyan); }
+.dek { margin: 0; font: 400 clamp(18px, 2.4vw, 22px)/1.45 "Newsreader", Georgia, serif; color: var(--muted); }
+.art-head time { font: 13px var(--f-mono); color: var(--muted); letter-spacing: .02em; }
+.art-cover { margin: 0 0 24px; }
+.art-cover .cover { display: block; width: 100%; height: auto; }
+.art-cover figcaption { margin-top: 8px; font: 13px var(--f-mono); color: var(--muted); letter-spacing: .04em; }
+.author { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: center; margin: 0 0 30px; }
+.author .ava { width: 56px; height: 56px; }
+.author p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--fg); }
+.author b { color: var(--green); font-weight: 600; }
+.art-body p, .art-body li { font: 400 clamp(18px, 2.3vw, 21px)/1.68 "Newsreader", Georgia, serif; color: #e6e8ee; }
+.art-body p { margin: 0 0 22px; }
+.art-body ul { margin: 0 0 22px; padding-left: 24px; }
+.art-body li { margin-bottom: 8px; }
+.art-body strong { color: #fff; font-weight: 600; }
+.art-body a { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.art-body a:hover { color: var(--cyan); }
+.art-body h3 { margin: 34px 0 12px; font: 700 clamp(21px, 2.8vw, 26px)/1.25 var(--f-body); }
+.art-body code { font: .82em var(--f-mono); color: var(--fg); background: var(--panel); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.art-body pre { margin: 0 0 24px; padding: 16px 18px; background: var(--panel); border-left: 3px solid var(--cyan); overflow-x: auto; font: 14px/1.6 var(--f-mono); color: var(--fg); }
+.art-body pre code { background: none; padding: 0; font-size: 14px; }
+.art-body .tbl { margin-bottom: 24px; border-radius: 0; }
+.art-body table { min-width: 0; font-size: 15px; }
+.art-body th, .art-body td { white-space: normal; padding: 9px 12px; }
+.art-body td:first-child { font-weight: 400; }
+.related { margin: 30px 0 !important; padding: 0; font: 700 clamp(18px, 2.3vw, 21px)/1.35 var(--f-body) !important; }
+.related span { color: var(--green); font: 400 .9em var(--f-display); letter-spacing: .04em; margin-right: 4px; }
+.related a { color: var(--fg); text-decoration: underline; text-underline-offset: 5px; }
+.note { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; margin-top: 28px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.note svg { width: 32px; height: 32px; }
+.art-body .note p { margin: 0; font: italic 16px/1.55 var(--f-body); color: var(--muted); }
+.art-body .note p b { font-style: normal; font-weight: 600; color: var(--amber); }
+.archive { padding-top: 40px; }
+.archive h2 { font: 700 22px var(--f-body); letter-spacing: 0; margin-bottom: 14px; }
+.archive ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.archive li { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 12px; font-size: 16px; }
+.archive li span { font: 13px/1.9 var(--f-mono); color: var(--muted); }
+.archive a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.archive a:hover { color: var(--cyan); }
 </style>
 </head>
 <body>
@@ -884,37 +871,92 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
     </nav>
   </div>
 </header>
-<section class="hero slim">
-  <div class="floor" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="eyebrow">&gt; blog <span>/ build log</span></div>
+<main class="blog">
+  <header class="blog-head">
     <h1>Build Log</h1>
-    <p class="lede">Notes from building the new Null OS from bare-bones Linux, one work session at a time: what got done, what broke and how it got fixed. Newest first.</p>
-  </div>
-</section>
-<section class="sec">
-  <div class="wrap">
-    <div class="log-stats" aria-label="Build at a glance">
-      <div><b>LFS 13.1</b><span>systemd edition</span></div>
-      <div><b>7.1.8</b><span>our own kernel</span></div>
-      <div><b>v0.1</b><span>first release target</span></div>
-      <div><b>6</b><span>sessions logged</span></div>
+    <p>I'm building an operating system from scratch with Linux From Scratch. Every package is compiled by hand, starting from bare-bones Linux. This is where I write up each work session: what I did, what went wrong and how I fixed it.</p>
+    <div class="byline"><svg viewBox="-1 -1 16 16" shape-rendering="crispEdges" aria-hidden="true">
+  <rect x="0" y="2" width="1" height="4" fill="#414a62"/><rect x="13" y="2" width="1" height="4" fill="#414a62"/>
+  <rect x="1" y="1" width="12" height="6" fill="#2a3040"/><rect x="1" y="1" width="12" height="1" fill="#414a62"/>
+  <rect x="3" y="3" width="8" height="2" fill="#140f06"/>
+  <rect x="3" y="3" width="3" height="2" fill="#ffb547"/>
+  <rect x="2" y="5.5" width="1" height=".6" fill="#8b92a8"/><rect x="11" y="5.5" width="1" height=".6" fill="#8b92a8"/>
+  <rect x="9" y="5.5" width="1" height=".6" fill="#39ff88"/>
+  <rect x="6" y="7" width="2" height="1" fill="#414a62"/>
+  <rect x="2" y="8" width="10" height="4" fill="#2a3040"/><rect x="2" y="8" width="10" height="1" fill="#414a62"/>
+  <rect x="1" y="8" width="1" height="3" fill="#414a62"/><rect x="12" y="8" width="1" height="3" fill="#414a62"/>
+  <rect x="5" y="9" width="4" height="2" fill="#12141c"/>
+  <rect x="5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="6.5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="8" y="8.6" width=".5" height=".4" fill="#ffb547"/>
+  <rect x="6" y="9.5" width="2" height="1" fill="#ffb547"/>
+  <rect x="2" y="12" width="10" height="2" fill="#414a62"/>
+  <rect x="3" y="12.5" width="1" height="1" fill="#12141c"/><rect x="6.5" y="12.5" width="1" height="1" fill="#12141c"/><rect x="10" y="12.5" width="1" height="1" fill="#12141c"/>
+</svg><span>Written by me, with margin notes from BT-7402, the AI server in my homelab.</span></div>
+  </header>
+
+  <article class="entry" id="log-06">
+    <header class="art-head">
+      <h2 class="headline"><a href="#log-06">Deciding what it should look like</a></h2>
+      <p class="dek">Before building a desktop for weeks, I decided what it actually is: one floating bar, Task View and an arcade-style boot menu.</p>
+      <time datetime="2026-12-06">December 6, 2026 · 3 min read</time>
+    </header>
+    <figure class="art-cover"><svg class="cover" viewBox="0 0 1200 500" role="img" aria-label="NO TOP BAR">
+  <rect width="1200" height="500" fill="#12141c"/>
+  <g stroke="#ffffff" stroke-opacity=".12" stroke-width="2"><line x1="0" y1="0" x2="0" y2="500"/><line x1="60" y1="0" x2="60" y2="500"/><line x1="120" y1="0" x2="120" y2="500"/><line x1="180" y1="0" x2="180" y2="500"/><line x1="240" y1="0" x2="240" y2="500"/><line x1="300" y1="0" x2="300" y2="500"/><line x1="360" y1="0" x2="360" y2="500"/><line x1="420" y1="0" x2="420" y2="500"/><line x1="480" y1="0" x2="480" y2="500"/><line x1="540" y1="0" x2="540" y2="500"/><line x1="600" y1="0" x2="600" y2="500"/><line x1="660" y1="0" x2="660" y2="500"/><line x1="720" y1="0" x2="720" y2="500"/><line x1="780" y1="0" x2="780" y2="500"/><line x1="840" y1="0" x2="840" y2="500"/><line x1="900" y1="0" x2="900" y2="500"/><line x1="960" y1="0" x2="960" y2="500"/><line x1="1020" y1="0" x2="1020" y2="500"/><line x1="1080" y1="0" x2="1080" y2="500"/><line x1="1140" y1="0" x2="1140" y2="500"/><line x1="1200" y1="0" x2="1200" y2="500"/><line x1="0" y1="0" x2="1200" y2="0"/><line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="240" x2="1200" y2="240"/><line x1="0" y1="300" x2="1200" y2="300"/><line x1="0" y1="360" x2="1200" y2="360"/><line x1="0" y1="420" x2="1200" y2="420"/><line x1="0" y1="480" x2="1200" y2="480"/></g>
+  <rect x="0" y="380" width="1200" height="120" fill="#ff2e88"/>
+  <text x="60" y="300" font-family="Silkscreen, monospace" font-size="105" fill="#ffffff">NO TOP BAR</text>
+  <text x="62" y="455" font-family="JetBrains Mono, monospace" font-size="34" fill="#12141c">// desktop + boot menu design</text>
+</svg><figcaption>Image: Null Labs</figcaption></figure>
+    <div class="author"><svg class="ava" viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="256" fill="#ff2e88"/><path fill="#0a0a0f" fill-rule="evenodd" d="M256 70a186 186 0 1 1 0 372a186 186 0 1 1 0-372ZM256 98a158 158 0 1 0 0 316a158 158 0 1 0 0-316ZM249 170h32L196 342h-32ZM316 170h32L263 342h-32Z"/></svg><p><b>Null Labs</b> is a network engineer and homelabber who builds the Null tools at night and is currently compiling an entire operating system by hand.</p></div>
+    <div class="art-body">
+    <p>There was no compiling this time. The system boots, but it's still just a black screen with a login prompt. Before I spend weeks building a desktop on top of it, I wanted to decide what that desktop actually is. Otherwise I'd end up rebuilding KDE three times while I made up my mind.</p>
+    <p>So this session was all design. The plan is KDE Plasma, but laid out my own way.</p>
+    <p class="related"><span>Related /</span> <a href="#log-04">First boot, and the mess I found when I logged in</a></p>
+    <ul>
+      <li><strong>No top bar.</strong> Everything lives in one floating bar at the bottom, and you can put it on the left, in the center or on the right in Settings.</li>
+      <li><strong>Task View instead of numbered workspaces.</strong> It's a Windows-style button that sits right next to the Null start button. I never use numbered workspace buttons, so they're gone.</li>
+      <li><strong>Network on the bar.</strong> There's a Wi-Fi button, and the clock opens a calendar that can connect to Google, Proton, Apple or anything else.</li>
+    </ul>
+    <p>I also want a proper boot menu. Right now GRUB is the plain Debian one. The goal is something that feels like an old arcade cabinet's select screen, with exactly two choices: this OS and Windows 10.</p>
+    <p>None of this is built yet. Now the BLFS work has a target, though.</p>
+    <div class="note"><svg viewBox="-1 -1 16 16" shape-rendering="crispEdges" aria-hidden="true">
+  <rect x="0" y="2" width="1" height="4" fill="#414a62"/><rect x="13" y="2" width="1" height="4" fill="#414a62"/>
+  <rect x="1" y="1" width="12" height="6" fill="#2a3040"/><rect x="1" y="1" width="12" height="1" fill="#414a62"/>
+  <rect x="3" y="3" width="8" height="2" fill="#140f06"/>
+  <rect x="3" y="3" width="3" height="2" fill="#ffb547"/>
+  <rect x="2" y="5.5" width="1" height=".6" fill="#8b92a8"/><rect x="11" y="5.5" width="1" height=".6" fill="#8b92a8"/>
+  <rect x="9" y="5.5" width="1" height=".6" fill="#39ff88"/>
+  <rect x="6" y="7" width="2" height="1" fill="#414a62"/>
+  <rect x="2" y="8" width="10" height="4" fill="#2a3040"/><rect x="2" y="8" width="10" height="1" fill="#414a62"/>
+  <rect x="1" y="8" width="1" height="3" fill="#414a62"/><rect x="12" y="8" width="1" height="3" fill="#414a62"/>
+  <rect x="5" y="9" width="4" height="2" fill="#12141c"/>
+  <rect x="5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="6.5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="8" y="8.6" width=".5" height=".4" fill="#ffb547"/>
+  <rect x="6" y="9.5" width="2" height="1" fill="#ffb547"/>
+  <rect x="2" y="12" width="10" height="2" fill="#414a62"/>
+  <rect x="3" y="12.5" width="1" height="1" fill="#12141c"/><rect x="6.5" y="12.5" width="1" height="1" fill="#12141c"/><rect x="10" y="12.5" width="1" height="1" fill="#12141c"/>
+</svg><p><b>BT-7402:</b> Design locked before code means fewer rebuilds. I approve of fewer rebuilds.</p></div>
     </div>
-    <div class="log-layout">
-      <div class="posts">
+  </article>
 
-        <article class="post" id="log-06">
-          <div class="post-meta"><span class="num">LOG 06</span><span>Dec 6, 2026</span><span class="tg plan">design</span><span class="tg">desktop</span><span class="tg">boot</span></div>
-          <h2><a href="#log-06">Designing the desktop and the boot menu</a></h2>
-          <p>No compiling this session. With the base system booting, we sat down and decided what the new Null OS should look like once KDE Plasma is on it, so the BLFS work has a target.</p>
-          <h3>What we decided</h3>
-          <ul>
-            <li><span><strong>No top bar.</strong> One floating bottom bar. Users pick left, center or right in Settings.</span></li>
-            <li><span>A <strong>Task View button</strong> right next to the Null start button, in place of numbered workspace buttons.</span></li>
-            <li><span>A Wi-Fi / network button on the bar. The clock's calendar connects to Google, Proton, Apple or another account.</span></li>
-            <li><span>A <strong>retro arcade GRUB menu</strong> for dual-booting the new Null OS and Windows 10. Just those two entries.</span></li>
-          </ul>
-          <div class="bt-says"><svg viewBox="-1 -1 16 16" shape-rendering="crispEdges" aria-hidden="true">
+  <article class="entry" id="log-05">
+    <header class="art-head">
+      <h2 class="headline"><a href="#log-05">It has a version number now</a></h2>
+      <p class="dek">It boots, so it gets a number. And an honest answer to &quot;why not just keep the Debian one?&quot;</p>
+      <time datetime="2026-12-04">December 4, 2026 · 2 min read</time>
+    </header>
+    <figure class="art-cover"><svg class="cover" viewBox="0 0 1200 500" role="img" aria-label="v0.1">
+  <rect width="1200" height="500" fill="#ff2e88"/>
+  <g stroke="#0a0a0f" stroke-opacity=".12" stroke-width="2"><line x1="0" y1="0" x2="0" y2="500"/><line x1="60" y1="0" x2="60" y2="500"/><line x1="120" y1="0" x2="120" y2="500"/><line x1="180" y1="0" x2="180" y2="500"/><line x1="240" y1="0" x2="240" y2="500"/><line x1="300" y1="0" x2="300" y2="500"/><line x1="360" y1="0" x2="360" y2="500"/><line x1="420" y1="0" x2="420" y2="500"/><line x1="480" y1="0" x2="480" y2="500"/><line x1="540" y1="0" x2="540" y2="500"/><line x1="600" y1="0" x2="600" y2="500"/><line x1="660" y1="0" x2="660" y2="500"/><line x1="720" y1="0" x2="720" y2="500"/><line x1="780" y1="0" x2="780" y2="500"/><line x1="840" y1="0" x2="840" y2="500"/><line x1="900" y1="0" x2="900" y2="500"/><line x1="960" y1="0" x2="960" y2="500"/><line x1="1020" y1="0" x2="1020" y2="500"/><line x1="1080" y1="0" x2="1080" y2="500"/><line x1="1140" y1="0" x2="1140" y2="500"/><line x1="1200" y1="0" x2="1200" y2="500"/><line x1="0" y1="0" x2="1200" y2="0"/><line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="240" x2="1200" y2="240"/><line x1="0" y1="300" x2="1200" y2="300"/><line x1="0" y1="360" x2="1200" y2="360"/><line x1="0" y1="420" x2="1200" y2="420"/><line x1="0" y1="480" x2="1200" y2="480"/></g>
+  <rect x="0" y="380" width="1200" height="120" fill="#0a0a0f"/>
+  <text x="60" y="300" font-family="Silkscreen, monospace" font-size="150" fill="#0a0a0f">v0.1</text>
+  <text x="62" y="455" font-family="JetBrains Mono, monospace" font-size="34" fill="#ff2e88">// a new OS, not a re-skin</text>
+</svg><figcaption>Image: Null Labs</figcaption></figure>
+    <div class="author"><svg class="ava" viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="256" fill="#ff2e88"/><path fill="#0a0a0f" fill-rule="evenodd" d="M256 70a186 186 0 1 1 0 372a186 186 0 1 1 0-372ZM256 98a158 158 0 1 0 0 316a158 158 0 1 0 0-316ZM249 170h32L196 342h-32ZM316 170h32L263 342h-32Z"/></svg><p><b>Null Labs</b> is a network engineer and homelabber who builds the Null tools at night and is currently compiling an entire operating system by hand.</p></div>
+    <div class="art-body">
+    <p>Once something boots, it deserves a number. The first release will be <strong>0.1</strong>.</p>
+    <p>I also had to be honest about what this project is. I already have a Null OS: it's Debian with my theme, apps and installer on top. That's useful, but at the end of the day it's Debian re-skinned. This one is different. Every piece is compiled from source, it runs its own kernel, and it'll get its own package manager (<code>null update</code>, <code>null install</code>). It's not replacing the Debian version; both will exist. It'll need its own name before it ships.</p>
+    <p class="related"><span>Related /</span> <a href="#log-01">Why I'm building an OS from scratch</a></p>
+    <p>I also sat down and wrote a full checklist from "boots in a VM" to "someone else can install it". It's long. Going through it was humbling, and also the most motivating thing I did all week.</p>
+    <div class="note"><svg viewBox="-1 -1 16 16" shape-rendering="crispEdges" aria-hidden="true">
   <rect x="0" y="2" width="1" height="4" fill="#414a62"/><rect x="13" y="2" width="1" height="4" fill="#414a62"/>
   <rect x="1" y="1" width="12" height="6" fill="#2a3040"/><rect x="1" y="1" width="12" height="1" fill="#414a62"/>
   <rect x="3" y="3" width="8" height="2" fill="#140f06"/>
@@ -929,263 +971,218 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
   <rect x="6" y="9.5" width="2" height="1" fill="#ffb547"/>
   <rect x="2" y="12" width="10" height="2" fill="#414a62"/>
   <rect x="3" y="12.5" width="1" height="1" fill="#12141c"/><rect x="6.5" y="12.5" width="1" height="1" fill="#12141c"/><rect x="10" y="12.5" width="1" height="1" fill="#12141c"/>
-</svg><p><b>BT-7402</b>Design locked before code. Fewer rebuilds. I approve of fewer rebuilds.</p></div>
-        </article>
-
-        <article class="post" id="log-05">
-          <div class="post-meta"><span class="num">LOG 05</span><span>Dec 4, 2026</span><span class="tg ok">milestone</span><span class="tg">planning</span></div>
-          <h2><a href="#log-05">Version 0.1 and the road to shipping</a></h2>
-          <p>It boots, so it gets a version number. The first release will be <strong>0.1</strong>. We also wrote a ship checklist: every step from "boots in a VM" to "someone else can install it", split into stages.</p>
-          <h3>What we did</h3>
-          <ul>
-            <li><span>Picked <strong>0.1</strong> as the first release.</span></li>
-            <li><span>Settled that this is a <strong>new OS of its own</strong>, not a replacement for today's Debian-based Null OS 1.2.1. Both stay.</span></li>
-            <li><span>Wrote down the plan for its own package manager: <code>null update</code> and <code>null install</code>.</span></li>
-            <li><span>Announced it on the home page with a coming-soon card.</span></li>
-          </ul>
-          <div class="bt-says"><svg viewBox="-1 -1 16 16" shape-rendering="crispEdges" aria-hidden="true">
-  <rect x="0" y="2" width="1" height="4" fill="#414a62"/><rect x="13" y="2" width="1" height="4" fill="#414a62"/>
-  <rect x="1" y="1" width="12" height="6" fill="#2a3040"/><rect x="1" y="1" width="12" height="1" fill="#414a62"/>
-  <rect x="3" y="3" width="8" height="2" fill="#140f06"/>
-  <rect x="3" y="3" width="3" height="2" fill="#ffb547"/>
-  <rect x="2" y="5.5" width="1" height=".6" fill="#8b92a8"/><rect x="11" y="5.5" width="1" height=".6" fill="#8b92a8"/>
-  <rect x="9" y="5.5" width="1" height=".6" fill="#39ff88"/>
-  <rect x="6" y="7" width="2" height="1" fill="#414a62"/>
-  <rect x="2" y="8" width="10" height="4" fill="#2a3040"/><rect x="2" y="8" width="10" height="1" fill="#414a62"/>
-  <rect x="1" y="8" width="1" height="3" fill="#414a62"/><rect x="12" y="8" width="1" height="3" fill="#414a62"/>
-  <rect x="5" y="9" width="4" height="2" fill="#12141c"/>
-  <rect x="5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="6.5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="8" y="8.6" width=".5" height=".4" fill="#ffb547"/>
-  <rect x="6" y="9.5" width="2" height="1" fill="#ffb547"/>
-  <rect x="2" y="12" width="10" height="2" fill="#414a62"/>
-  <rect x="3" y="12.5" width="1" height="1" fill="#12141c"/><rect x="6.5" y="12.5" width="1" height="1" fill="#12141c"/><rect x="10" y="12.5" width="1" height="1" fill="#12141c"/>
-</svg><p><b>BT-7402</b>A checklist is a promise with checkboxes. Currently: many boxes.</p></div>
-        </article>
-
-        <article class="post" id="log-04">
-          <div class="post-meta"><span class="num">LOG 04</span><span>Dec 2, 2026</span><span class="tg ok">first boot</span><span class="tg">kernel</span><span class="tg">blfs</span></div>
-          <h2><a href="#log-04">It boots: first login on our own kernel</a></h2>
-          <p>The big one. We compiled the kernel, added a boot entry and got a login prompt from a system we built ourselves, on hostname <code>nullos</code>. We also started on BLFS (Beyond Linux From Scratch) the same day.</p>
-          <div class="code"><pre><span class="p">$ </span>uname -a
-Linux nullos 7.1.8 #1 SMP PREEMPT_DYNAMIC x86_64</pre></div>
-          <h3>What we did</h3>
-          <ul>
-            <li><span>Built <strong>Linux 7.1.8</strong> with the book's systemd options plus VirtualBox drivers (E1000 network, AHCI, ext4, VMware graphics). About 15.6 MB.</span></li>
-            <li><span>Booted it from the host's existing GRUB with a custom menu entry instead of overwriting the bootloader.</span></li>
-            <li><span>DHCP networking through systemd-networkd.</span></li>
-            <li><span>BLFS basics: CA certificates, Wget, cURL, OpenSSH, sudo (an <code>admin</code> user) and Git 2.55.0.</span></li>
-          </ul>
-          <h3>What broke</h3>
-          <div class="fix">
-            <div class="bug">! kernel .config was 906 bytes</div>
-            <p><code>defconfig</code> had failed silently because Flex was missing, so the config script made a nearly empty file. A healthy one is about 145 KB. Fix: start clean and check the size before you build.</p>
-            <div class="code"><pre><span class="p">$ </span>make mrproper && make defconfig
-<span class="p">$ </span>ls -l .config   # ~145 KB, not 906 bytes</pre></div>
-          </div>
-          <div class="fix">
-            <div class="bug">! 13,706 files owned by a deleted user</div>
-            <p>On first boot, <code>ls -la /root</code> showed the owner as <code>101</code>. Back in chapter 8, a test step ran <code>chown -R tester .</code> from <code>/</code> instead of the package folder. That gave most of <code>/usr</code>, <code>/etc</code> and <code>/var</code> to a user that no longer existed, and it stripped the setuid bit from <code>su</code> and <code>passwd</code>. Fix: give it all back to root and restore setuid.</p>
-            <div class="code"><pre><span class="p">$ </span>find / -xdev -uid 101 -exec chown -h root {} +
-<span class="p">$ </span>chmod 755 /
-<span class="p">$ </span>chmod 4755 /usr/bin/{su,passwd,chage,chfn,chsh,gpasswd,newgrp,newuidmap,newgidmap}</pre></div>
-            <p>Lesson: always run <code>pwd</code> before any <code>chown -R</code>.</p>
-          </div>
-          <div class="fix">
-            <div class="bug">! make-ca made 0 certificates</div>
-            <p>It's a chicken-and-egg problem: you need certificates to download the certificates. As a stopgap we copied the host's CA bundle to <code>/etc/ssl/cert.pem</code> (148 certs). A proper make-ca fix is on the to-do list.</p>
-          </div>
-          <div class="fix">
-            <div class="bug">! no DNS inside the chroot</div>
-            <p>After first boot, <code>/etc/resolv.conf</code> is a systemd-resolved link into <code>/run</code>. Don't replace it. Once <code>/run</code> is mounted, put a nameserver in the stub file.</p>
-            <div class="code"><pre><span class="p">$ </span>echo "nameserver 1.1.1.1" &gt; $LFS/run/systemd/resolve/stub-resolv.conf</pre></div>
-          </div>
-          <div class="bt-says"><svg viewBox="-1 -1 16 16" shape-rendering="crispEdges" aria-hidden="true">
-  <rect x="0" y="2" width="1" height="4" fill="#414a62"/><rect x="13" y="2" width="1" height="4" fill="#414a62"/>
-  <rect x="1" y="1" width="12" height="6" fill="#2a3040"/><rect x="1" y="1" width="12" height="1" fill="#414a62"/>
-  <rect x="3" y="3" width="8" height="2" fill="#140f06"/>
-  <rect x="3" y="3" width="3" height="2" fill="#ffb547"/>
-  <rect x="2" y="5.5" width="1" height=".6" fill="#8b92a8"/><rect x="11" y="5.5" width="1" height=".6" fill="#8b92a8"/>
-  <rect x="9" y="5.5" width="1" height=".6" fill="#39ff88"/>
-  <rect x="6" y="7" width="2" height="1" fill="#414a62"/>
-  <rect x="2" y="8" width="10" height="4" fill="#2a3040"/><rect x="2" y="8" width="10" height="1" fill="#414a62"/>
-  <rect x="1" y="8" width="1" height="3" fill="#414a62"/><rect x="12" y="8" width="1" height="3" fill="#414a62"/>
-  <rect x="5" y="9" width="4" height="2" fill="#12141c"/>
-  <rect x="5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="6.5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="8" y="8.6" width=".5" height=".4" fill="#ffb547"/>
-  <rect x="6" y="9.5" width="2" height="1" fill="#ffb547"/>
-  <rect x="2" y="12" width="10" height="2" fill="#414a62"/>
-  <rect x="3" y="12.5" width="1" height="1" fill="#12141c"/><rect x="6.5" y="12.5" width="1" height="1" fill="#12141c"/><rect x="10" y="12.5" width="1" height="1" fill="#12141c"/>
-</svg><p><b>BT-7402</b>First boot confirmed. Also confirmed: one recursive chown pointed at the root of the filesystem. Recovery complete. Lesson logged.</p></div>
-        </article>
-
-        <article class="post" id="log-03">
-          <div class="post-meta"><span class="num">LOG 03</span><span>Late Nov 2026</span><span class="tg">chapter 8</span><span class="tg">tests</span></div>
-          <h2><a href="#log-03">Glibc and GCC: the long test runs</a></h2>
-          <p>Chapter 8 builds the real system: about 80 packages, and the two biggest test suites in the book. The GCC tests ran for about <strong>19 hours</strong>, and the first attempt took the host PC down with it.</p>
-          <div class="tbl mini"><table>
-            <thead><tr><th>Suite</th><th>Passed</th><th>Failed</th></tr></thead>
-            <tbody>
-              <tr><td>Glibc 2.44</td><td>6,876</td><td>15 (all timing / load)</td></tr>
-              <tr><td>GCC 16.2.0 · C</td><td>218,830</td><td rowspan="2">5 (all time-outs)</td></tr>
-              <tr><td>GCC 16.2.0 · C++</td><td>267,585</td></tr>
-              <tr><td>libstdc++</td><td>13,698</td><td>stopped at ~70%</td></tr>
-            </tbody>
-          </table></div>
-          <h3>What broke</h3>
-          <div class="fix">
-            <div class="bug">! VM swapped itself to death, then crashed the host</div>
-            <p>Full four-job test runs used more memory than the VM had. Fix: 2 vCPUs, no more than half the host's RAM, two jobs at a time, with a live monitor running.</p>
-            <div class="code"><pre><span class="p">$ </span>export MAKEFLAGS=-j2
-<span class="p">$ </span>make -k -j2 check
-<span class="p">$ </span>watch -n 10 'free -h; uptime'</pre></div>
-          </div>
-          <div class="fix">
-            <div class="bug">! "There are stopped jobs"</div>
-            <p>Ctrl+Z pauses a job, it doesn't stop it. A paused <code>make</code> was still sitting there at logout.</p>
-          </div>
-          <p><strong>Rule of thumb:</strong> a failed test right after <code>WARNING: program timed out</code> means the machine was busy, not that the compiler is broken. The sanity checks after install matched the book exactly, so GCC went in.</p>
-          <div class="bt-says"><svg viewBox="-1 -1 16 16" shape-rendering="crispEdges" aria-hidden="true">
-  <rect x="0" y="2" width="1" height="4" fill="#414a62"/><rect x="13" y="2" width="1" height="4" fill="#414a62"/>
-  <rect x="1" y="1" width="12" height="6" fill="#2a3040"/><rect x="1" y="1" width="12" height="1" fill="#414a62"/>
-  <rect x="3" y="3" width="8" height="2" fill="#140f06"/>
-  <rect x="3" y="3" width="3" height="2" fill="#ffb547"/>
-  <rect x="2" y="5.5" width="1" height=".6" fill="#8b92a8"/><rect x="11" y="5.5" width="1" height=".6" fill="#8b92a8"/>
-  <rect x="9" y="5.5" width="1" height=".6" fill="#39ff88"/>
-  <rect x="6" y="7" width="2" height="1" fill="#414a62"/>
-  <rect x="2" y="8" width="10" height="4" fill="#2a3040"/><rect x="2" y="8" width="10" height="1" fill="#414a62"/>
-  <rect x="1" y="8" width="1" height="3" fill="#414a62"/><rect x="12" y="8" width="1" height="3" fill="#414a62"/>
-  <rect x="5" y="9" width="4" height="2" fill="#12141c"/>
-  <rect x="5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="6.5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="8" y="8.6" width=".5" height=".4" fill="#ffb547"/>
-  <rect x="6" y="9.5" width="2" height="1" fill="#ffb547"/>
-  <rect x="2" y="12" width="10" height="2" fill="#414a62"/>
-  <rect x="3" y="12.5" width="1" height="1" fill="#12141c"/><rect x="6.5" y="12.5" width="1" height="1" fill="#12141c"/><rect x="10" y="12.5" width="1" height="1" fill="#12141c"/>
-</svg><p><b>BT-7402</b>486,415 compiler tests passed. Five timed out. I would also time out after 19 hours.</p></div>
-        </article>
-
-        <article class="post" id="log-02">
-          <div class="post-meta"><span class="num">LOG 02</span><span>Nov 2026</span><span class="tg">toolchain</span><span class="tg">chroot</span></div>
-          <h2><a href="#log-02">Toolchain, chroot and getting lost</a></h2>
-          <p>Chapters 5 to 7 build a temporary toolchain, then step into a chroot to build everything else. Most of our errors here weren't bugs. We were in the wrong folder, or on the wrong side of the chroot.</p>
-          <h3>What broke</h3>
-          <div class="fix">
-            <div class="bug">! configure failing for no clear reason</div>
-            <p>Almost every early error came from running a section's commands from the previous package's folder. Now <code>pwd</code> gets checked before every <code>configure</code>.</p>
-          </div>
-          <div class="fix">
-            <div class="bug">! sanity check showing Debian paths</div>
-            <p>The output said <code>x86_64-linux-gnu/14</code> instead of <code>x86_64-pc-linux-gnu/16.2.0</code>. It had been run on the host, not in the chroot. Chapter 8 commands only run when the prompt starts with <code>(lfs chroot)</code>.</p>
-          </div>
-          <div class="fix">
-            <div class="bug">! lost the chroot after a reboot</div>
-            <p>Getting back in takes three steps: become root, remount the virtual filesystems (section 7.3), then run the chroot command (7.4). Everything runs in <code>tmux</code> now, so a dropped SSH session doesn't kill a build. If anything says <code>/proc is not mounted</code>, stop right there.</p>
-          </div>
-          <div class="fix">
-            <div class="bug">! glibc built without its patches</div>
-            <p>Both patches are needed. To check whether one is already applied:</p>
-            <div class="code"><pre><span class="p">$ </span>patch -Np1 -R --dry-run -i ../glibc-fhs-1.patch</pre></div>
-          </div>
-          <div class="bt-says"><svg viewBox="-1 -1 16 16" shape-rendering="crispEdges" aria-hidden="true">
-  <rect x="0" y="2" width="1" height="4" fill="#414a62"/><rect x="13" y="2" width="1" height="4" fill="#414a62"/>
-  <rect x="1" y="1" width="12" height="6" fill="#2a3040"/><rect x="1" y="1" width="12" height="1" fill="#414a62"/>
-  <rect x="3" y="3" width="8" height="2" fill="#140f06"/>
-  <rect x="3" y="3" width="3" height="2" fill="#ffb547"/>
-  <rect x="2" y="5.5" width="1" height=".6" fill="#8b92a8"/><rect x="11" y="5.5" width="1" height=".6" fill="#8b92a8"/>
-  <rect x="9" y="5.5" width="1" height=".6" fill="#39ff88"/>
-  <rect x="6" y="7" width="2" height="1" fill="#414a62"/>
-  <rect x="2" y="8" width="10" height="4" fill="#2a3040"/><rect x="2" y="8" width="10" height="1" fill="#414a62"/>
-  <rect x="1" y="8" width="1" height="3" fill="#414a62"/><rect x="12" y="8" width="1" height="3" fill="#414a62"/>
-  <rect x="5" y="9" width="4" height="2" fill="#12141c"/>
-  <rect x="5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="6.5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="8" y="8.6" width=".5" height=".4" fill="#ffb547"/>
-  <rect x="6" y="9.5" width="2" height="1" fill="#ffb547"/>
-  <rect x="2" y="12" width="10" height="2" fill="#414a62"/>
-  <rect x="3" y="12.5" width="1" height="1" fill="#12141c"/><rect x="6.5" y="12.5" width="1" height="1" fill="#12141c"/><rect x="10" y="12.5" width="1" height="1" fill="#12141c"/>
-</svg><p><b>BT-7402</b>Recommendation: <code>echo $LFS</code> at the start of every session. An empty variable means you are building on the host.</p></div>
-        </article>
-
-        <article class="post" id="log-01">
-          <div class="post-meta"><span class="num">LOG 01</span><span>Nov 2026</span><span class="tg">setup</span><span class="tg">downloads</span></div>
-          <h2><a href="#log-01">Why Linux From Scratch, and setting up the host</a></h2>
-          <p>Today's Null OS is Debian with our look on top. This one starts from nothing: <a href="https://www.linuxfromscratch.org/">Linux From Scratch</a>, every package compiled from source. The homelab isn't in reach right now, so it's built in a VirtualBox VM.</p>
-          <h3>What we did</h3>
-          <ul>
-            <li><span>Host: Debian 13 netinst, no desktop, SSH only. A separate 50 GB disk for the new system, mounted at <code>/mnt/lfs</code>.</span></li>
-            <li><span>SSH in through a NAT port forward (host 2222 → guest 22).</span></li>
-            <li><span>Used the <strong>13.1-systemd</strong> book. Watch out: at the time, the plain "stable" link still pointed to the older SysVinit book.</span></li>
-            <li><span><code>version-check.sh</code> had one failure: <code>sh</code> wasn't Bash. Fixed with <code>ln -sf bash /bin/sh</code>.</span></li>
-          </ul>
-          <h3>What broke</h3>
-          <div class="fix">
-            <div class="bug">! 23 source packages missing after download</div>
-            <p>VirtualBox's NAT DNS relay dropped partway through the download run. Fix: use a real nameserver and let wget retry.</p>
-            <div class="code"><pre><span class="p">$ </span>echo "nameserver 1.1.1.1" &gt; /etc/resolv.conf
-<span class="p">$ </span>wget --input-file=wget-list --continue --tries=10 --waitretry=5 --timeout=30 --directory-prefix=$LFS/sources</pre></div>
-          </div>
-          <div class="bt-says"><svg viewBox="-1 -1 16 16" shape-rendering="crispEdges" aria-hidden="true">
-  <rect x="0" y="2" width="1" height="4" fill="#414a62"/><rect x="13" y="2" width="1" height="4" fill="#414a62"/>
-  <rect x="1" y="1" width="12" height="6" fill="#2a3040"/><rect x="1" y="1" width="12" height="1" fill="#414a62"/>
-  <rect x="3" y="3" width="8" height="2" fill="#140f06"/>
-  <rect x="3" y="3" width="3" height="2" fill="#ffb547"/>
-  <rect x="2" y="5.5" width="1" height=".6" fill="#8b92a8"/><rect x="11" y="5.5" width="1" height=".6" fill="#8b92a8"/>
-  <rect x="9" y="5.5" width="1" height=".6" fill="#39ff88"/>
-  <rect x="6" y="7" width="2" height="1" fill="#414a62"/>
-  <rect x="2" y="8" width="10" height="4" fill="#2a3040"/><rect x="2" y="8" width="10" height="1" fill="#414a62"/>
-  <rect x="1" y="8" width="1" height="3" fill="#414a62"/><rect x="12" y="8" width="1" height="3" fill="#414a62"/>
-  <rect x="5" y="9" width="4" height="2" fill="#12141c"/>
-  <rect x="5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="6.5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="8" y="8.6" width=".5" height=".4" fill="#ffb547"/>
-  <rect x="6" y="9.5" width="2" height="1" fill="#ffb547"/>
-  <rect x="2" y="12" width="10" height="2" fill="#414a62"/>
-  <rect x="3" y="12.5" width="1" height="1" fill="#12141c"/><rect x="6.5" y="12.5" width="1" height="1" fill="#12141c"/><rect x="10" y="12.5" width="1" height="1" fill="#12141c"/>
-</svg><p><b>BT-7402</b>Starting from scratch. Literally. Logging begins.</p></div>
-        </article>
-
-      </div>
-      <aside class="log-side" aria-label="Build log sidebar">
-        <div class="bt-card">
-          <svg class="bt-big" viewBox="-1 -1 16 16" shape-rendering="crispEdges" role="img" aria-label="BT-7402, the build co-pilot robot">
-  <rect x="0" y="2" width="1" height="4" fill="#414a62"/><rect x="13" y="2" width="1" height="4" fill="#414a62"/>
-  <rect x="1" y="1" width="12" height="6" fill="#2a3040"/><rect x="1" y="1" width="12" height="1" fill="#414a62"/>
-  <rect x="3" y="3" width="8" height="2" fill="#140f06"/>
-  <rect class="bt-scan" x="3" y="3" width="3" height="2" fill="#ffb547"/>
-  <rect x="2" y="5.5" width="1" height=".6" fill="#8b92a8"/><rect x="11" y="5.5" width="1" height=".6" fill="#8b92a8"/>
-  <rect class="bt-led" x="9" y="5.5" width="1" height=".6" fill="#39ff88"/>
-  <rect x="6" y="7" width="2" height="1" fill="#414a62"/>
-  <rect x="2" y="8" width="10" height="4" fill="#2a3040"/><rect x="2" y="8" width="10" height="1" fill="#414a62"/>
-  <rect x="1" y="8" width="1" height="3" fill="#414a62"/><rect x="12" y="8" width="1" height="3" fill="#414a62"/>
-  <rect x="5" y="9" width="4" height="2" fill="#12141c"/>
-  <rect x="5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="6.5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="8" y="8.6" width=".5" height=".4" fill="#ffb547"/>
-  <rect x="6" y="9.5" width="2" height="1" fill="#ffb547"/>
-  <rect x="2" y="12" width="10" height="2" fill="#414a62"/>
-  <rect x="3" y="12.5" width="1" height="1" fill="#12141c"/><rect x="6.5" y="12.5" width="1" height="1" fill="#12141c"/><rect x="10" y="12.5" width="1" height="1" fill="#12141c"/>
-</svg>
-          <div class="who">BT-7402</div>
-          <div class="role">build co-pilot · AI server</div>
-          <div class="bubble" id="bt-line">Every session gets logged. Every fix gets written down.</div>
-          <div class="stat"><i></i>ONLINE · WATCHING THE BUILD</div>
-        </div>
-        <div class="side-box">
-          <h3>Sessions</h3>
-          <ol>
-            <li><a href="#log-06"><span>06</span>Desktop and boot menu</a></li>
-            <li><a href="#log-05"><span>05</span>Version 0.1</a></li>
-            <li><a href="#log-04"><span>04</span>First boot</a></li>
-            <li><a href="#log-03"><span>03</span>Glibc and GCC tests</a></li>
-            <li><a href="#log-02"><span>02</span>Toolchain and chroot</a></li>
-            <li><a href="#log-01"><span>01</span>Host setup</a></li>
-          </ol>
-        </div>
-        <div class="side-box">
-          <h3>Up next</h3>
-          <ul>
-            <li>Fix make-ca properly; build libpsl and rebuild cURL</li>
-            <li>Finish the Bash startup files</li>
-            <li>Graphics stack, then KDE Plasma</li>
-            <li>The <code>null</code> package manager</li>
-            <li>Arcade GRUB theme</li>
-          </ul>
-        </div>
-        <p class="dl-note">Want the Null OS you can install today? <a href="os.html">Null OS 1.2.1</a> is Debian-based and available now.</p>
-      </aside>
+</svg><p><b>BT-7402:</b> A checklist is a promise with checkboxes. Current status: many boxes.</p></div>
     </div>
-  </div>
-</section>
+  </article>
+
+  <article class="entry" id="log-04">
+    <header class="art-head">
+      <h2 class="headline"><a href="#log-04">First boot, and the mess I found when I logged in</a></h2>
+      <p class="dek">A login prompt from a system I compiled myself, plus 13,706 files that belonged to a user who no longer existed.</p>
+      <time datetime="2026-12-02">December 2, 2026 · 6 min read</time>
+    </header>
+    <figure class="art-cover"><svg class="cover" viewBox="0 0 1200 500" role="img" aria-label="7.1.8">
+  <rect width="1200" height="500" fill="#00e5ff"/>
+  <g stroke="#0a0a0f" stroke-opacity=".12" stroke-width="2"><line x1="0" y1="0" x2="0" y2="500"/><line x1="60" y1="0" x2="60" y2="500"/><line x1="120" y1="0" x2="120" y2="500"/><line x1="180" y1="0" x2="180" y2="500"/><line x1="240" y1="0" x2="240" y2="500"/><line x1="300" y1="0" x2="300" y2="500"/><line x1="360" y1="0" x2="360" y2="500"/><line x1="420" y1="0" x2="420" y2="500"/><line x1="480" y1="0" x2="480" y2="500"/><line x1="540" y1="0" x2="540" y2="500"/><line x1="600" y1="0" x2="600" y2="500"/><line x1="660" y1="0" x2="660" y2="500"/><line x1="720" y1="0" x2="720" y2="500"/><line x1="780" y1="0" x2="780" y2="500"/><line x1="840" y1="0" x2="840" y2="500"/><line x1="900" y1="0" x2="900" y2="500"/><line x1="960" y1="0" x2="960" y2="500"/><line x1="1020" y1="0" x2="1020" y2="500"/><line x1="1080" y1="0" x2="1080" y2="500"/><line x1="1140" y1="0" x2="1140" y2="500"/><line x1="1200" y1="0" x2="1200" y2="500"/><line x1="0" y1="0" x2="1200" y2="0"/><line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="240" x2="1200" y2="240"/><line x1="0" y1="300" x2="1200" y2="300"/><line x1="0" y1="360" x2="1200" y2="360"/><line x1="0" y1="420" x2="1200" y2="420"/><line x1="0" y1="480" x2="1200" y2="480"/></g>
+  <rect x="0" y="380" width="1200" height="120" fill="#0a0a0f"/>
+  <text x="60" y="300" font-family="Silkscreen, monospace" font-size="150" fill="#0a0a0f">7.1.8</text>
+  <text x="62" y="455" font-family="JetBrains Mono, monospace" font-size="34" fill="#00e5ff">$ uname -a  -&gt;  Linux nullos</text>
+</svg><figcaption>Image: Null Labs</figcaption></figure>
+    <div class="author"><svg class="ava" viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="256" fill="#ff2e88"/><path fill="#0a0a0f" fill-rule="evenodd" d="M256 70a186 186 0 1 1 0 372a186 186 0 1 1 0-372ZM256 98a158 158 0 1 0 0 316a158 158 0 1 0 0-316ZM249 170h32L196 342h-32ZM316 170h32L263 342h-32Z"/></svg><p><b>Null Labs</b> is a network engineer and homelabber who builds the Null tools at night and is currently compiling an entire operating system by hand.</p></div>
+    <div class="art-body">
+    <p>This was the day it worked. I compiled the kernel, added a boot entry, rebooted the VM, picked the new entry, and got a login prompt from a system I built myself.</p>
+<pre><code>$ uname -a
+Linux nullos 7.1.8 #1 SMP PREEMPT_DYNAMIC x86_64</code></pre>
+    <p>It's Linux 7.1.8, built with the book's systemd options plus the drivers VirtualBox needs (E1000 network, AHCI disks, ext4, VMware graphics). The image came out at about 15.6 MB. I didn't let the new system install its own bootloader, because that would have overwritten the host's. Instead I added a custom entry to the host's existing GRUB menu. DHCP came up through systemd-networkd on the first try, which honestly surprised me.</p>
+    <p class="related"><span>Related /</span> <a href="#log-03">Nineteen hours of GCC tests</a></p>
+
+    <h3>The kernel config that wasn't</h3>
+    <p>Getting there took two tries. The first kernel config came out at <strong>906 bytes</strong>, and a normal one is about 145 KB. <code>defconfig</code> had failed quietly because Flex was missing, and the script I ran next just made a nearly empty file without complaining. Now I always start clean and check the size before building:</p>
+<pre><code>$ make mrproper &amp;&amp; make defconfig
+$ ls -l .config   # should be ~145 KB</code></pre>
+
+    <h3>13,706 files owned by nobody</h3>
+    <p>Then I logged in, ran <code>ls -la /root</code>, and the owner column said <code>101</code>. That's the UID of a temporary test user the book has you create and then delete.</p>
+    <p>I traced it back to chapter 8. A test step tells you to run <code>chown -R tester .</code> inside a package's folder. At some point I ran it from <code>/</code> instead. It quietly handed most of <code>/usr</code>, <code>/etc</code> and <code>/var</code>, plus <code>/</code> itself, to a user that no longer existed, and it stripped the setuid bit from <code>su</code>, <code>passwd</code> and friends. Everything still mostly worked, which is why I didn't notice until first boot.</p>
+    <p>The fix was to give everything back to root and restore setuid on the programs that need it:</p>
+<pre><code>$ find / -xdev -uid 101 -exec chown -h root {} +
+$ chmod 755 /
+$ chmod 4755 /usr/bin/{su,passwd,chage,chfn,chsh,gpasswd,newgrp,newuidmap,newgidmap}</code></pre>
+    <p>Lesson learned the hard way: <strong>run <code>pwd</code> before any <code>chown -R</code></strong>.</p>
+
+    <h3>Starting on BLFS</h3>
+    <p>LFS gets you a bootable system and not much else, so the same day I started on Beyond Linux From Scratch: CA certificates, Wget, cURL, OpenSSH, sudo with an <code>admin</code> user, and Git 2.55.0. I hit two snags.</p>
+    <p><strong>Certificates:</strong> <code>make-ca</code> produced zero of them. You need certificates to download the certificate list, which is a nice chicken-and-egg problem. For now I copied the host's CA bundle to <code>/etc/ssl/cert.pem</code> (148 certs). A proper fix is on the list.</p>
+    <p><strong>DNS in the chroot:</strong> after first boot, <code>/etc/resolv.conf</code> is a link into <code>/run</code> that systemd-resolved manages. Replacing it breaks the booted system, so instead I write the nameserver into the stub file after mounting <code>/run</code>:</p>
+<pre><code>$ echo "nameserver 1.1.1.1" &gt; $LFS/run/systemd/resolve/stub-resolv.conf</code></pre>
+    <div class="note"><svg viewBox="-1 -1 16 16" shape-rendering="crispEdges" aria-hidden="true">
+  <rect x="0" y="2" width="1" height="4" fill="#414a62"/><rect x="13" y="2" width="1" height="4" fill="#414a62"/>
+  <rect x="1" y="1" width="12" height="6" fill="#2a3040"/><rect x="1" y="1" width="12" height="1" fill="#414a62"/>
+  <rect x="3" y="3" width="8" height="2" fill="#140f06"/>
+  <rect x="3" y="3" width="3" height="2" fill="#ffb547"/>
+  <rect x="2" y="5.5" width="1" height=".6" fill="#8b92a8"/><rect x="11" y="5.5" width="1" height=".6" fill="#8b92a8"/>
+  <rect x="9" y="5.5" width="1" height=".6" fill="#39ff88"/>
+  <rect x="6" y="7" width="2" height="1" fill="#414a62"/>
+  <rect x="2" y="8" width="10" height="4" fill="#2a3040"/><rect x="2" y="8" width="10" height="1" fill="#414a62"/>
+  <rect x="1" y="8" width="1" height="3" fill="#414a62"/><rect x="12" y="8" width="1" height="3" fill="#414a62"/>
+  <rect x="5" y="9" width="4" height="2" fill="#12141c"/>
+  <rect x="5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="6.5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="8" y="8.6" width=".5" height=".4" fill="#ffb547"/>
+  <rect x="6" y="9.5" width="2" height="1" fill="#ffb547"/>
+  <rect x="2" y="12" width="10" height="2" fill="#414a62"/>
+  <rect x="3" y="12.5" width="1" height="1" fill="#12141c"/><rect x="6.5" y="12.5" width="1" height="1" fill="#12141c"/><rect x="10" y="12.5" width="1" height="1" fill="#12141c"/>
+</svg><p><b>BT-7402:</b> First boot confirmed. Also confirmed: one recursive chown aimed at the root of the filesystem. Recovered. Logged.</p></div>
+    </div>
+  </article>
+
+  <article class="entry" id="log-03">
+    <header class="art-head">
+      <h2 class="headline"><a href="#log-03">Nineteen hours of GCC tests</a></h2>
+      <p class="dek">The first attempt crashed my PC. The second one passed almost half a million compiler tests.</p>
+      <time datetime="2026-11">Late November 2026 · 4 min read</time>
+    </header>
+    <figure class="art-cover"><svg class="cover" viewBox="0 0 1200 500" role="img" aria-label="19 HRS">
+  <rect width="1200" height="500" fill="#39ff88"/>
+  <g stroke="#0a0a0f" stroke-opacity=".12" stroke-width="2"><line x1="0" y1="0" x2="0" y2="500"/><line x1="60" y1="0" x2="60" y2="500"/><line x1="120" y1="0" x2="120" y2="500"/><line x1="180" y1="0" x2="180" y2="500"/><line x1="240" y1="0" x2="240" y2="500"/><line x1="300" y1="0" x2="300" y2="500"/><line x1="360" y1="0" x2="360" y2="500"/><line x1="420" y1="0" x2="420" y2="500"/><line x1="480" y1="0" x2="480" y2="500"/><line x1="540" y1="0" x2="540" y2="500"/><line x1="600" y1="0" x2="600" y2="500"/><line x1="660" y1="0" x2="660" y2="500"/><line x1="720" y1="0" x2="720" y2="500"/><line x1="780" y1="0" x2="780" y2="500"/><line x1="840" y1="0" x2="840" y2="500"/><line x1="900" y1="0" x2="900" y2="500"/><line x1="960" y1="0" x2="960" y2="500"/><line x1="1020" y1="0" x2="1020" y2="500"/><line x1="1080" y1="0" x2="1080" y2="500"/><line x1="1140" y1="0" x2="1140" y2="500"/><line x1="1200" y1="0" x2="1200" y2="500"/><line x1="0" y1="0" x2="1200" y2="0"/><line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="240" x2="1200" y2="240"/><line x1="0" y1="300" x2="1200" y2="300"/><line x1="0" y1="360" x2="1200" y2="360"/><line x1="0" y1="420" x2="1200" y2="420"/><line x1="0" y1="480" x2="1200" y2="480"/></g>
+  <rect x="0" y="380" width="1200" height="120" fill="#0a0a0f"/>
+  <text x="60" y="300" font-family="Silkscreen, monospace" font-size="150" fill="#0a0a0f">19 HRS</text>
+  <text x="62" y="455" font-family="JetBrains Mono, monospace" font-size="34" fill="#39ff88">// 486,415 tests passed</text>
+</svg><figcaption>Image: Null Labs</figcaption></figure>
+    <div class="author"><svg class="ava" viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="256" fill="#ff2e88"/><path fill="#0a0a0f" fill-rule="evenodd" d="M256 70a186 186 0 1 1 0 372a186 186 0 1 1 0-372ZM256 98a158 158 0 1 0 0 316a158 158 0 1 0 0-316ZM249 170h32L196 342h-32ZM316 170h32L263 342h-32Z"/></svg><p><b>Null Labs</b> is a network engineer and homelabber who builds the Null tools at night and is currently compiling an entire operating system by hand.</p></div>
+    <div class="art-body">
+    <p>Chapter 8 is where the real system gets built: around 80 packages, one after another. Two of them come with test suites big enough to need their own planning, Glibc and GCC.</p>
+    <p>My first try at the GCC tests didn't end with results. It ended with the host PC crashing. I'd let the tests run four jobs at once, the VM ran out of memory, started swapping, and took the whole machine down with it.</p>
+    <p class="related"><span>Related /</span> <a href="#log-02">Most of my errors were me standing in the wrong place</a></p>
+    <p>The second try was slower and calmer: 2 virtual CPUs, no more than half the host's RAM, two jobs at a time, and a monitor running in another window.</p>
+<pre><code>$ export MAKEFLAGS=-j2
+$ make -k -j2 check
+$ watch -n 10 'free -h; uptime'</code></pre>
+    <p>The C and C++ suites took about four and a half hours. libstdc++ started at about 145 tests a minute, then slowed to around 20 when it reached the threading tests. After about 19 hours in total I stopped it at roughly 70% and installed GCC. The results:</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Suite</th><th>Passed</th><th>Failed</th></tr></thead>
+      <tbody>
+        <tr><td>Glibc 2.44</td><td>6,876</td><td>15, all timing</td></tr>
+        <tr><td>GCC 16.2.0 (C)</td><td>218,830</td><td rowspan="2">5, all time-outs</td></tr>
+        <tr><td>GCC 16.2.0 (C++)</td><td>267,585</td></tr>
+        <tr><td>libstdc++</td><td>13,698</td><td>stopped early</td></tr>
+      </tbody>
+    </table></div>
+    <p>Every C/C++ failure came right after <code>WARNING: program timed out</code>. That means the machine was busy, not that the compiler is broken. The sanity checks after install matched the book exactly.</p>
+    <p>A smaller lesson from the same week: Ctrl+Z doesn't stop a job, it pauses it. I found that out when logging out told me "There are stopped jobs" and a <code>make</code> I thought was dead turned out to be just sleeping.</p>
+    <div class="note"><svg viewBox="-1 -1 16 16" shape-rendering="crispEdges" aria-hidden="true">
+  <rect x="0" y="2" width="1" height="4" fill="#414a62"/><rect x="13" y="2" width="1" height="4" fill="#414a62"/>
+  <rect x="1" y="1" width="12" height="6" fill="#2a3040"/><rect x="1" y="1" width="12" height="1" fill="#414a62"/>
+  <rect x="3" y="3" width="8" height="2" fill="#140f06"/>
+  <rect x="3" y="3" width="3" height="2" fill="#ffb547"/>
+  <rect x="2" y="5.5" width="1" height=".6" fill="#8b92a8"/><rect x="11" y="5.5" width="1" height=".6" fill="#8b92a8"/>
+  <rect x="9" y="5.5" width="1" height=".6" fill="#39ff88"/>
+  <rect x="6" y="7" width="2" height="1" fill="#414a62"/>
+  <rect x="2" y="8" width="10" height="4" fill="#2a3040"/><rect x="2" y="8" width="10" height="1" fill="#414a62"/>
+  <rect x="1" y="8" width="1" height="3" fill="#414a62"/><rect x="12" y="8" width="1" height="3" fill="#414a62"/>
+  <rect x="5" y="9" width="4" height="2" fill="#12141c"/>
+  <rect x="5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="6.5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="8" y="8.6" width=".5" height=".4" fill="#ffb547"/>
+  <rect x="6" y="9.5" width="2" height="1" fill="#ffb547"/>
+  <rect x="2" y="12" width="10" height="2" fill="#414a62"/>
+  <rect x="3" y="12.5" width="1" height="1" fill="#12141c"/><rect x="6.5" y="12.5" width="1" height="1" fill="#12141c"/><rect x="10" y="12.5" width="1" height="1" fill="#12141c"/>
+</svg><p><b>BT-7402:</b> 486,415 compiler tests passed and five timed out. I would also time out after 19 hours.</p></div>
+    </div>
+  </article>
+
+  <article class="entry" id="log-02">
+    <header class="art-head">
+      <h2 class="headline"><a href="#log-02">Most of my errors were me standing in the wrong place</a></h2>
+      <p class="dek">Chapters 5 to 7 weren&#x27;t hard. I just kept running the right commands in the wrong place.</p>
+      <time datetime="2026-11">November 2026 · 3 min read</time>
+    </header>
+    <figure class="art-cover"><svg class="cover" viewBox="0 0 1200 500" role="img" aria-label="(lfs chroot)">
+  <rect width="1200" height="500" fill="#ffb547"/>
+  <g stroke="#0a0a0f" stroke-opacity=".12" stroke-width="2"><line x1="0" y1="0" x2="0" y2="500"/><line x1="60" y1="0" x2="60" y2="500"/><line x1="120" y1="0" x2="120" y2="500"/><line x1="180" y1="0" x2="180" y2="500"/><line x1="240" y1="0" x2="240" y2="500"/><line x1="300" y1="0" x2="300" y2="500"/><line x1="360" y1="0" x2="360" y2="500"/><line x1="420" y1="0" x2="420" y2="500"/><line x1="480" y1="0" x2="480" y2="500"/><line x1="540" y1="0" x2="540" y2="500"/><line x1="600" y1="0" x2="600" y2="500"/><line x1="660" y1="0" x2="660" y2="500"/><line x1="720" y1="0" x2="720" y2="500"/><line x1="780" y1="0" x2="780" y2="500"/><line x1="840" y1="0" x2="840" y2="500"/><line x1="900" y1="0" x2="900" y2="500"/><line x1="960" y1="0" x2="960" y2="500"/><line x1="1020" y1="0" x2="1020" y2="500"/><line x1="1080" y1="0" x2="1080" y2="500"/><line x1="1140" y1="0" x2="1140" y2="500"/><line x1="1200" y1="0" x2="1200" y2="500"/><line x1="0" y1="0" x2="1200" y2="0"/><line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="240" x2="1200" y2="240"/><line x1="0" y1="300" x2="1200" y2="300"/><line x1="0" y1="360" x2="1200" y2="360"/><line x1="0" y1="420" x2="1200" y2="420"/><line x1="0" y1="480" x2="1200" y2="480"/></g>
+  <rect x="0" y="380" width="1200" height="120" fill="#0a0a0f"/>
+  <text x="60" y="300" font-family="Silkscreen, monospace" font-size="88" fill="#0a0a0f">(lfs chroot)</text>
+  <text x="62" y="455" font-family="JetBrains Mono, monospace" font-size="34" fill="#ffb547">// check pwd. then check it again.</text>
+</svg><figcaption>Image: Null Labs</figcaption></figure>
+    <div class="author"><svg class="ava" viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="256" fill="#ff2e88"/><path fill="#0a0a0f" fill-rule="evenodd" d="M256 70a186 186 0 1 1 0 372a186 186 0 1 1 0-372ZM256 98a158 158 0 1 0 0 316a158 158 0 1 0 0-316ZM249 170h32L196 342h-32ZM316 170h32L263 342h-32Z"/></svg><p><b>Null Labs</b> is a network engineer and homelabber who builds the Null tools at night and is currently compiling an entire operating system by hand.</p></div>
+    <div class="art-body">
+    <p>Chapters 5 to 7 build a temporary toolchain on the host, then you step into a chroot and build everything else from inside it. It sounds simple. In practice, almost every error I hit in this stretch came from running commands in the wrong place, not from a real bug.</p>
+    <p><strong>Wrong folder.</strong> I'd finish one package, start the next section, and run its <code>configure</code> from the previous package's folder. The errors that come out of that make no sense until you realize where you are. Now I check <code>pwd</code> before every configure.</p>
+    <p class="related"><span>Related /</span> <a href="#log-01">Why I'm building an OS from scratch</a></p>
+    <p><strong>Wrong side of the chroot.</strong> I ran a sanity check and got <code>x86_64-linux-gnu/14</code> instead of <code>x86_64-pc-linux-gnu/16.2.0</code>. That's Debian's compiler talking. I'd run it on the host. My rule now: chapter 8 commands only run when the prompt says <code>(lfs chroot)</code>.</p>
+    <p><strong>Losing the chroot.</strong> After a reboot you can't just pick up where you left off. You become root, remount the virtual filesystems (section 7.3), then run the chroot command again (7.4). I do all of it inside <code>tmux</code> now, so a dropped SSH session doesn't kill a build halfway through.</p>
+    <p><strong>Glibc patches.</strong> The book needs both patches applied. If you're not sure whether one already went in, a reverse dry run tells you:</p>
+<pre><code>$ patch -Np1 -R --dry-run -i ../glibc-fhs-1.patch</code></pre>
+    <div class="note"><svg viewBox="-1 -1 16 16" shape-rendering="crispEdges" aria-hidden="true">
+  <rect x="0" y="2" width="1" height="4" fill="#414a62"/><rect x="13" y="2" width="1" height="4" fill="#414a62"/>
+  <rect x="1" y="1" width="12" height="6" fill="#2a3040"/><rect x="1" y="1" width="12" height="1" fill="#414a62"/>
+  <rect x="3" y="3" width="8" height="2" fill="#140f06"/>
+  <rect x="3" y="3" width="3" height="2" fill="#ffb547"/>
+  <rect x="2" y="5.5" width="1" height=".6" fill="#8b92a8"/><rect x="11" y="5.5" width="1" height=".6" fill="#8b92a8"/>
+  <rect x="9" y="5.5" width="1" height=".6" fill="#39ff88"/>
+  <rect x="6" y="7" width="2" height="1" fill="#414a62"/>
+  <rect x="2" y="8" width="10" height="4" fill="#2a3040"/><rect x="2" y="8" width="10" height="1" fill="#414a62"/>
+  <rect x="1" y="8" width="1" height="3" fill="#414a62"/><rect x="12" y="8" width="1" height="3" fill="#414a62"/>
+  <rect x="5" y="9" width="4" height="2" fill="#12141c"/>
+  <rect x="5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="6.5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="8" y="8.6" width=".5" height=".4" fill="#ffb547"/>
+  <rect x="6" y="9.5" width="2" height="1" fill="#ffb547"/>
+  <rect x="2" y="12" width="10" height="2" fill="#414a62"/>
+  <rect x="3" y="12.5" width="1" height="1" fill="#12141c"/><rect x="6.5" y="12.5" width="1" height="1" fill="#12141c"/><rect x="10" y="12.5" width="1" height="1" fill="#12141c"/>
+</svg><p><b>BT-7402:</b> Recommendation: <code>echo $LFS</code> at the start of every session. If it prints nothing, you are building on the host.</p></div>
+    </div>
+  </article>
+
+  <article class="entry" id="log-01">
+    <header class="art-head">
+      <h2 class="headline"><a href="#log-01">Why I'm building an OS from scratch</a></h2>
+      <p class="dek">My Null OS is Debian with my look on top. I wanted to build one where I know what every piece does.</p>
+      <time datetime="2026-11">November 2026 · 3 min read</time>
+    </header>
+    <figure class="art-cover"><svg class="cover" viewBox="0 0 1200 500" role="img" aria-label="FROM SCRATCH">
+  <rect width="1200" height="500" fill="#0a0a0f"/>
+  <g stroke="#00e5ff" stroke-opacity=".12" stroke-width="2"><line x1="0" y1="0" x2="0" y2="500"/><line x1="60" y1="0" x2="60" y2="500"/><line x1="120" y1="0" x2="120" y2="500"/><line x1="180" y1="0" x2="180" y2="500"/><line x1="240" y1="0" x2="240" y2="500"/><line x1="300" y1="0" x2="300" y2="500"/><line x1="360" y1="0" x2="360" y2="500"/><line x1="420" y1="0" x2="420" y2="500"/><line x1="480" y1="0" x2="480" y2="500"/><line x1="540" y1="0" x2="540" y2="500"/><line x1="600" y1="0" x2="600" y2="500"/><line x1="660" y1="0" x2="660" y2="500"/><line x1="720" y1="0" x2="720" y2="500"/><line x1="780" y1="0" x2="780" y2="500"/><line x1="840" y1="0" x2="840" y2="500"/><line x1="900" y1="0" x2="900" y2="500"/><line x1="960" y1="0" x2="960" y2="500"/><line x1="1020" y1="0" x2="1020" y2="500"/><line x1="1080" y1="0" x2="1080" y2="500"/><line x1="1140" y1="0" x2="1140" y2="500"/><line x1="1200" y1="0" x2="1200" y2="500"/><line x1="0" y1="0" x2="1200" y2="0"/><line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="240" x2="1200" y2="240"/><line x1="0" y1="300" x2="1200" y2="300"/><line x1="0" y1="360" x2="1200" y2="360"/><line x1="0" y1="420" x2="1200" y2="420"/><line x1="0" y1="480" x2="1200" y2="480"/></g>
+  <rect x="0" y="380" width="1200" height="120" fill="#00e5ff"/>
+  <text x="60" y="300" font-family="Silkscreen, monospace" font-size="88" fill="#00e5ff">FROM SCRATCH</text>
+  <text x="62" y="455" font-family="JetBrains Mono, monospace" font-size="34" fill="#0a0a0f">// linux from scratch 13.1-systemd</text>
+</svg><figcaption>Image: Null Labs</figcaption></figure>
+    <div class="author"><svg class="ava" viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="256" fill="#ff2e88"/><path fill="#0a0a0f" fill-rule="evenodd" d="M256 70a186 186 0 1 1 0 372a186 186 0 1 1 0-372ZM256 98a158 158 0 1 0 0 316a158 158 0 1 0 0-316ZM249 170h32L196 342h-32ZM316 170h32L263 342h-32Z"/></svg><p><b>Null Labs</b> is a network engineer and homelabber who builds the Null tools at night and is currently compiling an entire operating system by hand.</p></div>
+    <div class="art-body">
+    <p>I already have a Linux distro of my own. Null OS is Debian underneath, with my own look, apps and installer on top. It works, but I didn't really <em>build</em> it. I wanted to know what every piece of a Linux system does and why it's there, and the honest way to learn that is to compile all of it myself. So I started <a href="https://www.linuxfromscratch.org/">Linux From Scratch</a>.</p>
+    <p>My homelab isn't within reach right now, so it's built in a VirtualBox VM. The host is a minimal Debian 13 install with no desktop, just SSH. The new system gets its own 50 GB disk, mounted at <code>/mnt/lfs</code>. I SSH in through a NAT port forward and do everything from a terminal.</p>
+    <p>I'm following the <strong>13.1-systemd</strong> edition of the book. Watch out: when I started, the plain "stable" link still pointed to the older SysVinit book. The host check script had one complaint, that <code>/bin/sh</code> wasn't Bash, and <code>ln -sf bash /bin/sh</code> fixed it.</p>
+    <h3>The first thing that broke</h3>
+    <p>Downloading the source packages. The run finished, but 23 files were missing. VirtualBox's NAT DNS relay had dropped partway through, and every download after that failed. I switched to a real nameserver and gave wget permission to retry:</p>
+<pre><code>$ echo "nameserver 1.1.1.1" &gt; /etc/resolv.conf
+$ wget --input-file=wget-list --continue --tries=10 \
+    --waitretry=5 --timeout=30 --directory-prefix=$LFS/sources</code></pre>
+    <p>That was the easy part. More soon.</p>
+    <div class="note"><svg viewBox="-1 -1 16 16" shape-rendering="crispEdges" aria-hidden="true">
+  <rect x="0" y="2" width="1" height="4" fill="#414a62"/><rect x="13" y="2" width="1" height="4" fill="#414a62"/>
+  <rect x="1" y="1" width="12" height="6" fill="#2a3040"/><rect x="1" y="1" width="12" height="1" fill="#414a62"/>
+  <rect x="3" y="3" width="8" height="2" fill="#140f06"/>
+  <rect x="3" y="3" width="3" height="2" fill="#ffb547"/>
+  <rect x="2" y="5.5" width="1" height=".6" fill="#8b92a8"/><rect x="11" y="5.5" width="1" height=".6" fill="#8b92a8"/>
+  <rect x="9" y="5.5" width="1" height=".6" fill="#39ff88"/>
+  <rect x="6" y="7" width="2" height="1" fill="#414a62"/>
+  <rect x="2" y="8" width="10" height="4" fill="#2a3040"/><rect x="2" y="8" width="10" height="1" fill="#414a62"/>
+  <rect x="1" y="8" width="1" height="3" fill="#414a62"/><rect x="12" y="8" width="1" height="3" fill="#414a62"/>
+  <rect x="5" y="9" width="4" height="2" fill="#12141c"/>
+  <rect x="5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="6.5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="8" y="8.6" width=".5" height=".4" fill="#ffb547"/>
+  <rect x="6" y="9.5" width="2" height="1" fill="#ffb547"/>
+  <rect x="2" y="12" width="10" height="2" fill="#414a62"/>
+  <rect x="3" y="12.5" width="1" height="1" fill="#12141c"/><rect x="6.5" y="12.5" width="1" height="1" fill="#12141c"/><rect x="10" y="12.5" width="1" height="1" fill="#12141c"/>
+</svg><p><b>BT-7402:</b> Starting from scratch. Literally. Logging begins.</p></div>
+    </div>
+  </article>
+
+  <nav class="archive" aria-label="All posts">
+    <h2>All posts</h2>
+    <ol>
+      <li><span>Dec 6</span><a href="#log-06">Deciding what it should look like</a></li>
+      <li><span>Dec 4</span><a href="#log-05">It has a version number now</a></li>
+      <li><span>Dec 2</span><a href="#log-04">First boot, and the mess I found when I logged in</a></li>
+      <li><span>Late Nov</span><a href="#log-03">Nineteen hours of GCC tests</a></li>
+      <li><span>Nov</span><a href="#log-02">Most of my errors were me standing in the wrong place</a></li>
+      <li><span>Nov</span><a href="#log-01">Why I'm building an OS from scratch</a></li>
+    </ol>
+  </nav>
+</main>
 <footer>
   <div class="wrap">
     <span class="foot-copy"><svg class="mark-sm" aria-hidden="true" viewBox="0 0 512 512"><path fill="#ffffff" fill-rule="evenodd" d="M256 20a236 236 0 1 1 0 472a236 236 0 1 1 0 -472ZM256 50a206 206 0 1 0 0 412a206 206 0 1 0 0 -412ZM248.0 150h38L186.0 362h-38ZM326.0 150h38L264.0 362h-38Z"/></svg>© NULL LABS. All rights reserved.</span>
@@ -1390,15 +1387,6 @@ document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", 
     sp.className = "gl"; sp.dataset.text = txt; sp.textContent = txt;
     t.replaceWith(sp); el.classList.add("glitchy");
   });
-})();
-</script>
-<script>
-(() => {
-  const lines = ["Every session gets logged. Every fix gets written down.", "Reminder: pwd before chown -R.", "Current objective: KDE Plasma on our own kernel.", "Tests passed: 486,415. Morale: nominal.", "I run on an EPYC 7402. Hence the name."];
-  const b = document.getElementById("bt-line"), bt = document.querySelector(".bt-big"); if (!b || !bt) return;
-  let i = 0; bt.style.cursor = "pointer"; bt.setAttribute("tabindex", "0");
-  const next = () => { i = (i + 1) % lines.length; b.textContent = lines[i]; };
-  bt.addEventListener("click", next); bt.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); next(); } });
 })();
 </script>
 </body>
