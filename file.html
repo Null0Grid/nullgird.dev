@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Null File</title>
+<title>Null File Neon</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
@@ -726,6 +726,9 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
 .fam-head a { font-size: 14px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .foot-copy { font: 400 12px var(--f-display); letter-spacing: .08em; color: var(--fg); }
+
+.get.picked { color: var(--muted); border-style: dashed; cursor: default; }
+.get.picked:hover { color: var(--muted); border-color: var(--line); }
 </style>
 </head>
 <body>
@@ -778,7 +781,10 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
   <symbol id="logo-scribe" viewBox="0 0 1024 1024">
     <g clip-path="url(#tile1024)"><rect width="1024" height="1024" fill="#08090c"/><path d="M240 200 H784 Q874 200 874 290 V610 Q874 700 784 700 H420 L280 830 V700 H240 Q150 700 150 610 V290 Q150 200 240 200 Z" fill="none" stroke="#00e5ff" stroke-width="24" stroke-linejoin="round" filter="url(#lg-sq)"/><polyline points="226,450 296,450 330,366 372,538 414,326 456,574 494,402 528,450 566,450" fill="none" stroke="#ff2e88" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" filter="url(#lg-pk)"/><g fill="#00e8ff" filter="url(#lg-sl)"><polygon points="652,330 700,330 652,570 604,570"/><polygon points="750,330 798,330 750,570 702,570"/></g></g>
   </symbol>
-  <symbol id="logo-file" viewBox="0 0 1024 1024">
+  <symbol id="logo-phosphor" viewBox="0 0 1024 1024">
+    <g clip-path="url(#tile1024)"><rect width="1024" height="1024" fill="#08090c"/><path d="M208 300 Q208 256 252 256 H412 Q436 256 452 276 L492 324 H772 Q816 324 816 368 V724 Q816 768 772 768 H252 Q208 768 208 724 Z" fill="none" stroke="#39ff88" stroke-width="26" stroke-linejoin="round" filter="url(#lg-gn)"/><polyline points="306,446 396,536 306,626" fill="none" stroke="#39ff88" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/><g fill="#00e8ff" filter="url(#lg-sl)"><polygon points="520,436 572,436 508,650 456,650"/><polygon points="624,436 676,436 612,650 560,650"/></g><rect x="676" y="612" width="84" height="38" rx="5" fill="#ff2e88"/></g>
+  </symbol>
+<symbol id="logo-file" viewBox="0 0 1024 1024">
     <g clip-path="url(#tile1024)"><rect width="1024" height="1024" fill="#08090c"/><path d="M208 300 Q208 256 252 256 H412 Q436 256 452 276 L492 324 H772 Q816 324 816 368 V724 Q816 768 772 768 H252 Q208 768 208 724 Z" fill="none" stroke="#00e5ff" stroke-width="26" stroke-linejoin="round" filter="url(#lg-sq)"/><g fill="#00e8ff" filter="url(#lg-sl)"><polygon points="392,472 456,472 408,692 344,692"/><polygon points="520,472 584,472 536,692 472,692"/></g><g fill="#2f5b66"><circle cx="648" cy="524" r="18"/><circle cx="704" cy="600" r="18"/><circle cx="648" cy="676" r="18"/><path d="M648 524 L704 600 L648 676" stroke="#2f5b66" stroke-width="10" fill="none"/></g></g>
   </symbol>
   <symbol id="logo-os" viewBox="0 0 1024 1024">
@@ -824,13 +830,30 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
   <div class="floor" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-copy">
-      <h1>Null File</h1>
+      <h1>Null File Neon</h1>
       <a class="fam-badge f-systems" href="systems.html">Systems</a>
-      <p class="tagline">A fast file manager for Linux. The Null OS default.</p>
+      <p class="tagline">The graphical Null File: a fast file manager for Linux. The Null OS default.</p>
       <div class="ctas"><a class="btn primary" href="https://github.com/Null0Grid/null-file/releases/download/1.2.0/null-file_1.2.0_amd64.deb" data-file="null-file_1.2.0_amd64.deb"><svg aria-hidden="true"><use href="#i-dl"/></svg>Download .deb</a><a class="btn ghost" href="https://github.com/Null0Grid/null-file/releases/download/1.2.0/Null-File-1.2.0-x86_64.AppImage" data-file="Null-File-1.2.0-x86_64.AppImage"><svg aria-hidden="true"><use href="#i-dl"/></svg>AppImage</a></div>
       <p class="sub">Also: .rpm, Flatpak, Snap, .tar.gz and Arch. <a href="#download">All downloads</a></p>
     </div>
-    <div class="hero-logo"><svg class="" viewBox="0 0 1024 1024" role="img" aria-label="Null File logo"><use href="#logo-file"/></svg></div>
+    <div class="hero-logo"><svg class="" viewBox="0 0 1024 1024" role="img" aria-label="Null File Neon logo"><use href="#logo-file"/></svg></div>
+  </div>
+</section>
+<section class="sec" id="types">
+  <div class="wrap">
+    <div class="sec-head"><h2>Pick your type</h2><p>Null File comes in two types, like picking a desktop. Take either one, or install both side by side.</p></div>
+    <div class="pcs big">
+      <article class="pc fam-systems">
+        <div class="pc-top"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-file"/></svg><div><h3><a href="file.html">Null File Neon</a></h3><span class="v">v1.2.0</span></div></div>
+        <p>Windows and a mouse. Tabs, thumbnails, a graph of your folders and an encrypted Vault. The Null OS default.</p>
+        <div class="actions"><span class="get picked">You're looking at it</span><a class="get" href="file.html#download"><svg aria-hidden="true"><use href="#i-dl"/></svg>Download</a></div>
+      </article>
+      <article class="pc fam-systems">
+        <div class="pc-top"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-phosphor"/></svg><div><h3><a href="phosphor.html">Null File Phosphor</a></h3><span class="v">v0.1.0</span></div></div>
+        <p>Text and a keyboard. Move with WASD, see pictures, video and code on the right. Works over SSH and with no desktop.</p>
+        <div class="actions"><a class="get main" href="phosphor.html"><svg aria-hidden="true"><use href="#i-go"/></svg>See Phosphor</a><a class="get" href="phosphor.html#download"><svg aria-hidden="true"><use href="#i-dl"/></svg>Download</a></div>
+      </article>
+    </div>
   </div>
 </section>
 <section class="sec">
@@ -873,8 +896,8 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
   <div class="wrap">
     <div class="dm-head">
       <div class="kick">version 1.2.0 · <a href="https://github.com/Null0Grid/null-file/releases">past releases</a> · <a href="downloads.html">all apps</a></div>
-      <h2>Download <span>Null File</span></h2>
-      <p>Null File runs on Linux, x64 and ARM64. Every download comes straight from the 1.2.0 release.</p>
+      <h2>Download <span>Null File Neon</span></h2>
+      <p>Null File Neon runs on Linux, x64 and ARM64. Its files are named null-file. Every download comes straight from the 1.2.0 release.</p>
       <div class="dp-rec" id="dp-rec" hidden><span></span><small></small></div>
     </div>
   <div class="ub-row" id="linux">

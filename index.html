@@ -774,6 +774,19 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
   @keyframes pk-empty { 0% { visibility: hidden; } 48% { visibility: visible; } 94% { visibility: hidden; } }
 }
 @media (max-width: 720px) { .next-os .pk-lane { margin: 8px -22px 0; } .next-os .pk-lane .bubble { max-width: calc(100% - 124px); font-size: 12px; } }
+
+/* Null File Phosphor banner */
+.nfp { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 30px 38px; align-items: center; padding: 34px; border: 1px solid rgba(0, 229, 255, .45); border-radius: 16px; overflow: hidden; background: radial-gradient(90% 130% at 0% 0%, rgba(255, 46, 136, .16), transparent 60%), radial-gradient(90% 130% at 100% 100%, rgba(0, 229, 255, .16), transparent 60%), var(--panel); }
+.nfp .badge { display: inline-block; font: 400 12px var(--f-display); letter-spacing: .1em; color: var(--bg); background: var(--systems, #ff2e88); padding: 4px 10px; border-radius: 4px; }
+.nfp h2 { margin: 14px 0 12px; font: 400 clamp(30px, 4vw, 44px)/1.06 var(--f-display); letter-spacing: .02em; }
+.nfp h2 span { color: var(--cyan); }
+.nfp p { margin: 0 0 18px; color: var(--muted); font-size: 16px; max-width: 44ch; }
+.nfp .keys { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 22px; }
+.nfp kbd { font: 500 13px var(--f-mono); min-width: 30px; text-align: center; padding: 4px 8px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; }
+.nfp .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.nfp .screen { display: block; text-decoration: none; color: inherit; min-width: 0; box-shadow: 0 0 0 1px rgba(0, 229, 255, .25), 0 0 46px rgba(0, 229, 255, .16); }
+.nfp .screen video { display: block; width: 100%; height: auto; }
+@media (max-width: 860px) { .nfp { grid-template-columns: minmax(0, 1fr); padding: 22px; } }
 </style>
 </head>
 <body>
@@ -826,7 +839,10 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
   <symbol id="logo-scribe" viewBox="0 0 1024 1024">
     <g clip-path="url(#tile1024)"><rect width="1024" height="1024" fill="#08090c"/><path d="M240 200 H784 Q874 200 874 290 V610 Q874 700 784 700 H420 L280 830 V700 H240 Q150 700 150 610 V290 Q150 200 240 200 Z" fill="none" stroke="#00e5ff" stroke-width="24" stroke-linejoin="round" filter="url(#lg-sq)"/><polyline points="226,450 296,450 330,366 372,538 414,326 456,574 494,402 528,450 566,450" fill="none" stroke="#ff2e88" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" filter="url(#lg-pk)"/><g fill="#00e8ff" filter="url(#lg-sl)"><polygon points="652,330 700,330 652,570 604,570"/><polygon points="750,330 798,330 750,570 702,570"/></g></g>
   </symbol>
-  <symbol id="logo-file" viewBox="0 0 1024 1024">
+  <symbol id="logo-phosphor" viewBox="0 0 1024 1024">
+    <g clip-path="url(#tile1024)"><rect width="1024" height="1024" fill="#08090c"/><path d="M208 300 Q208 256 252 256 H412 Q436 256 452 276 L492 324 H772 Q816 324 816 368 V724 Q816 768 772 768 H252 Q208 768 208 724 Z" fill="none" stroke="#39ff88" stroke-width="26" stroke-linejoin="round" filter="url(#lg-gn)"/><polyline points="306,446 396,536 306,626" fill="none" stroke="#39ff88" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/><g fill="#00e8ff" filter="url(#lg-sl)"><polygon points="520,436 572,436 508,650 456,650"/><polygon points="624,436 676,436 612,650 560,650"/></g><rect x="676" y="612" width="84" height="38" rx="5" fill="#ff2e88"/></g>
+  </symbol>
+<symbol id="logo-file" viewBox="0 0 1024 1024">
     <g clip-path="url(#tile1024)"><rect width="1024" height="1024" fill="#08090c"/><path d="M208 300 Q208 256 252 256 H412 Q436 256 452 276 L492 324 H772 Q816 324 816 368 V724 Q816 768 772 768 H252 Q208 768 208 724 Z" fill="none" stroke="#00e5ff" stroke-width="26" stroke-linejoin="round" filter="url(#lg-sq)"/><g fill="#00e8ff" filter="url(#lg-sl)"><polygon points="392,472 456,472 408,692 344,692"/><polygon points="520,472 584,472 536,692 472,692"/></g><g fill="#2f5b66"><circle cx="648" cy="524" r="18"/><circle cx="704" cy="600" r="18"/><circle cx="648" cy="676" r="18"/><path d="M648 524 L704 600 L648 676" stroke="#2f5b66" stroke-width="10" fill="none"/></g></g>
   </symbol>
   <symbol id="logo-os" viewBox="0 0 1024 1024">
@@ -885,6 +901,32 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
     </div>
   </div>
 </section>
+
+<section class="sec" id="phosphor">
+  <div class="wrap">
+    <div class="nfp">
+      <div>
+        <span class="badge">NEW</span>
+        <h2>Null File <span>Phosphor</span></h2>
+        <p>A file manager that lives in your terminal. Land on a picture and it shows. Land on a video and it plays.</p>
+        <div class="keys" aria-label="Keys: W, A, S, D, Tab and Enter"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>Tab</kbd><kbd>Enter</kbd></div>
+        <div class="ctas"><a class="btn primary" href="phosphor.html#download"><svg aria-hidden="true"><use href="#i-dl"/></svg>Get Phosphor</a><a class="btn ghost" href="phosphor.html"><svg aria-hidden="true"><use href="#i-go"/></svg>See it</a></div>
+      </div>
+      <a class="screen" href="phosphor.html" aria-label="See Null File Phosphor">
+        <div class="screen-bar"><i></i><i></i><i></i><span>nf</span></div>
+        <video id="nfp-vid" muted loop playsinline preload="none" width="1032" height="572" poster="phosphor-banner-poster.jpg" aria-hidden="true"><source src="phosphor-banner.mp4" type="video/mp4"></video>
+      </a>
+    </div>
+  </div>
+</section>
+<script>
+// Play the banner only while it's on screen, and never when reduced motion is on.
+(() => {
+  const v = document.getElementById("nfp-vid");
+  if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(e => { if (e[0].isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: .25 }).observe(v);
+})();
+</script>
 
 <section class="sec" id="suite">
   <div class="wrap fam-block">
@@ -987,9 +1029,9 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
         <div class="actions"><a class="get" href="short.html">Coming soon</a><a class="get" href="https://github.com/Null0Grid/null-short">GitHub</a></div>
       </article>
       <article class="pc fam-systems">
-        <div class="pc-top"><a href="file.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-file"/></svg></a><div><h3><a href="file.html">Null File</a></h3><span class="v">v1.2.0</span></div></div>
-        <p>A fast file manager for Linux. The Null OS default.</p>
-        <div class="actions"><a class="get main" href="https://github.com/Null0Grid/null-file/releases/download/1.2.0/null-file_1.2.0_amd64.deb" data-file="null-file_1.2.0_amd64.deb"><svg aria-hidden="true"><use href="#i-dl"/></svg>.deb</a><a class="get" href="file.html#download">All downloads</a></div>
+        <div class="pc-top"><a href="file.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-file"/></svg></a><div><h3><a href="file.html#types">Null File</a></h3><span class="v">two types: Neon and Phosphor</span></div></div>
+        <p>A file manager for Linux, in two types. Neon has windows and a mouse. Phosphor runs in your terminal.</p>
+        <div class="actions"><a class="get main" href="file.html"><svg aria-hidden="true"><use href="#i-go"/></svg>Neon</a><a class="get main" href="phosphor.html"><svg aria-hidden="true"><use href="#i-go"/></svg>Phosphor</a></div>
       </article>
     </div>
   </div>
