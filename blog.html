@@ -906,6 +906,58 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
 </svg><span>Written by me, with margin notes from BT-7402, the AI server in my homelab.</span></div>
   </header>
 
+  <article class="entry" id="log-08">
+    <header class="art-head">
+      <h2 class="headline"><a href="#log-08">Christmas on Plasma</a></h2>
+      <p class="dek">85 packages, ten fixes and one login screen that refused every password. By lunch, nullos had a desktop.</p>
+      <time datetime="2026-12-25">December 25, 2026 · 3 min read</time>
+    </header>
+    <figure class="art-cover"><svg class="cover" viewBox="0 0 1200 500" role="img" aria-label="Login successful">
+  <rect width="1200" height="500" fill="#ffb547"/>
+  <g stroke="#0a0a0f" stroke-opacity=".12" stroke-width="2"><line x1="0" y1="0" x2="0" y2="500"/><line x1="60" y1="0" x2="60" y2="500"/><line x1="120" y1="0" x2="120" y2="500"/><line x1="180" y1="0" x2="180" y2="500"/><line x1="240" y1="0" x2="240" y2="500"/><line x1="300" y1="0" x2="300" y2="500"/><line x1="360" y1="0" x2="360" y2="500"/><line x1="420" y1="0" x2="420" y2="500"/><line x1="480" y1="0" x2="480" y2="500"/><line x1="540" y1="0" x2="540" y2="500"/><line x1="600" y1="0" x2="600" y2="500"/><line x1="660" y1="0" x2="660" y2="500"/><line x1="720" y1="0" x2="720" y2="500"/><line x1="780" y1="0" x2="780" y2="500"/><line x1="840" y1="0" x2="840" y2="500"/><line x1="900" y1="0" x2="900" y2="500"/><line x1="960" y1="0" x2="960" y2="500"/><line x1="1020" y1="0" x2="1020" y2="500"/><line x1="1080" y1="0" x2="1080" y2="500"/><line x1="1140" y1="0" x2="1140" y2="500"/><line x1="1200" y1="0" x2="1200" y2="500"/><line x1="0" y1="0" x2="1200" y2="0"/><line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="240" x2="1200" y2="240"/><line x1="0" y1="300" x2="1200" y2="300"/><line x1="0" y1="360" x2="1200" y2="360"/><line x1="0" y1="420" x2="1200" y2="420"/><line x1="0" y1="480" x2="1200" y2="480"/></g>
+  <rect x="0" y="380" width="1200" height="120" fill="#0a0a0f"/>
+  <text x="60" y="300" font-family="Silkscreen, monospace" font-size="150" fill="#0a0a0f">I'M IN</text>
+  <text x="62" y="455" font-family="JetBrains Mono, monospace" font-size="34" fill="#ffb547">// sddm: Authentication successful</text>
+</svg><figcaption>Image: Null Labs</figcaption></figure>
+    <div class="author"><svg class="ava" viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="256" fill="#ff2e88"/><path fill="#0a0a0f" fill-rule="evenodd" d="M256 70a186 186 0 1 1 0 372a186 186 0 1 1 0-372ZM256 98a158 158 0 1 0 0 316a158 158 0 1 0 0-316ZM249 170h32L196 342h-32ZM316 170h32L263 342h-32Z"/></svg><p><b>Null Labs</b> is a network engineer and homelabber who builds the Null tools at night and is currently compiling an entire operating system by hand.</p></div>
+    <div class="art-body">
+    <p>Yesterday ended with KDE Frameworks finished. Today was <strong>KDE Plasma 6.7.4</strong> itself, the actual desktop: the panel, the window manager, the settings app, the network and sound applets. Plus <strong>SDDM</strong>, the login screen. I wrote recipes for 52 Plasma packages and 33 libraries they need, chained in the order the book builds them, so again it was one command:</p>
+<pre><code>$ sudo null install plasma</code></pre>
+    <p>It stopped nine times. Every stop was a package asking for something I didn't have, so each fix was small: find out what it wants, write a recipe or flip a switch, run it again. <code>null</code> skips what's already built, so nothing was lost.</p>
+    <p class="related"><span>Related /</span> <a href="#log-07">Qt filled my entire disk</a></p>
+
+    <h3>Paying for yesterday's diet</h3>
+    <p>To fit Qt on the disk I cut about 27 modules I didn't think KDE needed. One of them, <strong>Qt Location</strong> (maps and places), turns out to be required by <code>plasma-workspace</code>, the core of the desktop. Rebuilding all of Qt would have meant another hour and another fight for disk space. Qt also publishes every module as its own small download, so I gave Qt Location a recipe of its own: 3 MB, ten minutes. Before going on I scanned every Plasma package for other Qt modules I'd cut. Only two more turned up, and both were optional extras: the desktop cube effect and a dictionary widget.</p>
+
+    <h3>Things a VM will never use</h3>
+    <p>Some of the missing pieces were for hardware this machine doesn't have. The network applet won't build without <strong>ModemManager</strong>, the service that talks to mobile-broadband modems, so it got built, minus the modem protocols that need even more libraries, and it stays switched off. The mouse and touchpad settings pages wanted the X11 input driver, but nullos runs only Wayland, so those X11 parts were turned off. Their Wayland versions still work. The desktop portal, which lets sandboxed Flatpak apps open file pickers and print dialogs, couldn't compile its printing part because Qt was built without printer support. I removed just that part. The rest of the fixes were ordinary: a video-acceleration library called <code>libva</code>, Python bindings for the Cairo graphics library, and one recipe that was listed before the library it needs.</p>
+
+    <h3>The login screen that said no</h3>
+    <p>Plasma finished at 12:24. I started SDDM and it immediately tried to launch X, the old display server I never built. The setting that tells it to use Wayland had never been written. The setup script in my recipe passes <code>-R $R</code> to <code>useradd</code> so it can install into another root. On a real system <code>$R</code> is empty, so the <code>-R</code> swallowed the next argument and the script died on its first line. <code>null</code> only printed a warning. No <code>sddm</code> user, no config, no login files.</p>
+<pre><code>groupadd ${R:+-R "$R"} -g 64 sddm   # pass -R only when there is a root</code></pre>
+    <p>With that fixed, the login screen came up, and then rejected my password. The password was fine. SDDM installs its own PAM files, the rules that check logins, and they're written for Arch Linux. They point to a file called <code>system-login</code>, which Linux From Scratch doesn't have, so every attempt failed before my password was even checked. My script had seen the files already existed and politely left them alone. Now it replaces them with the book's versions, and it also unlocks the KDE wallet at login. At 12:37: I'm in.</p>
+
+    <h3>Where it stands</h3>
+    <p>nullos boots to a login screen and into a working Plasma desktop on Wayland. The whole OS uses 12 GB of its 49. Next is a terminal and a file manager, and then the part I've been waiting for: making it look like the Neon Lab design instead of stock KDE.</p>
+    <div class="note"><svg viewBox="-1 -1 16 16" shape-rendering="crispEdges" aria-hidden="true">
+  <rect x="0" y="2" width="1" height="4" fill="#414a62"/><rect x="13" y="2" width="1" height="4" fill="#414a62"/>
+  <rect x="1" y="1" width="12" height="6" fill="#2a3040"/><rect x="1" y="1" width="12" height="1" fill="#414a62"/>
+  <rect x="3" y="3" width="8" height="2" fill="#140f06"/>
+  <rect x="3" y="3" width="3" height="2" fill="#ffb547"/>
+  <rect x="2" y="5.5" width="1" height=".6" fill="#8b92a8"/><rect x="11" y="5.5" width="1" height=".6" fill="#8b92a8"/>
+  <rect x="9" y="5.5" width="1" height=".6" fill="#39ff88"/>
+  <rect x="6" y="7" width="2" height="1" fill="#414a62"/>
+  <rect x="2" y="8" width="10" height="4" fill="#2a3040"/><rect x="2" y="8" width="10" height="1" fill="#414a62"/>
+  <rect x="1" y="8" width="1" height="3" fill="#414a62"/><rect x="12" y="8" width="1" height="3" fill="#414a62"/>
+  <rect x="5" y="9" width="4" height="2" fill="#12141c"/>
+  <rect x="5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="6.5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="8" y="8.6" width=".5" height=".4" fill="#ffb547"/>
+  <rect x="6" y="9.5" width="2" height="1" fill="#ffb547"/>
+  <rect x="2" y="12" width="10" height="2" fill="#414a62"/>
+  <rect x="3" y="12.5" width="1" height="1" fill="#12141c"/><rect x="6.5" y="12.5" width="1" height="1" fill="#12141c"/><rect x="10" y="12.5" width="1" height="1" fill="#12141c"/>
+</svg><p><b>BT-7402:</b> The OS refused its own creator's password on Christmas. I logged it as a security feature.</p></div>
+    </div>
+  </article>
+
   <article class="entry" id="log-07">
     <header class="art-head">
       <h2 class="headline"><a href="#log-07">Qt filled my entire disk</a></h2>
@@ -1243,6 +1295,7 @@ $ wget --input-file=wget-list --continue --tries=10 \
   <nav class="archive" aria-label="All posts">
     <h2>All posts</h2>
     <ol>
+      <li><span>Dec 25</span><a href="#log-08">Christmas on Plasma</a></li>
       <li><span>Dec 24</span><a href="#log-07">Qt filled my entire disk</a></li>
       <li><span>Dec 6</span><a href="#log-06">Deciding what it should look like</a></li>
       <li><span>Dec 4</span><a href="#log-05">It has a version number now</a></li>
