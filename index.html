@@ -727,6 +727,70 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .foot-copy { font: 400 12px var(--f-display); letter-spacing: .08em; color: var(--fg); }
 </style>
+<style id="cats-css">
+/* Five categories (Dec 2026). Family colors stay as small tags on cards. */
+.site-nav a.cat { font-family: var(--f-display); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg); }
+.site-nav a.cat[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--fg); }
+.ftag { flex: none; align-self: flex-start; font: 400 10px var(--f-display); letter-spacing: .1em; text-transform: uppercase; color: var(--fc); border: 1px solid currentColor; border-radius: 4px; padding: 3px 7px; opacity: .85; }
+.cat-title h2 { color: var(--fg); }
+.cat-title .cnt { font: 12px var(--f-mono); color: var(--muted); }
+.pcs.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.pcs.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.pc-stack { display: grid; gap: 16px; }
+</style>
+<style id="poster-css">
+/* Category deck: five tall posters. Hover (or focus, or tap) one and it opens wide; the rest slim down. */
+.deck { display: flex; gap: 12px; height: 500px; margin-top: 26px; text-align: left; width: 100%; min-width: 0; align-self: stretch; }
+.pcard { --pc: var(--fg); position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 16px; border: 1px solid var(--line); cursor: pointer; outline: none;
+  background: radial-gradient(140% 70% at 50% 0%, color-mix(in srgb, var(--pc) 22%, transparent), transparent 62%), repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 2px, transparent 2px 4px), linear-gradient(175deg, #171a28, #0b0d14);
+  box-shadow: 0 18px 40px rgba(0,0,0,.4); transition: flex-grow .55s cubic-bezier(.2, .8, .2, 1), border-color .3s, box-shadow .3s; }
+.pcard.p-systems { --pc: var(--systems); } .pcard.p-suite { --pc: var(--suite); } .pcard.p-labs { --pc: var(--labs); }
+.pcard:focus-visible { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--pc); }
+.deck[data-on] .pcard { flex-grow: .5; }
+.deck[data-on] .pcard.on { flex-grow: 3.4; border-color: color-mix(in srgb, var(--pc) 55%, var(--line)); box-shadow: 0 22px 50px rgba(0,0,0,.5), 0 0 40px color-mix(in srgb, var(--pc) 18%, transparent); }
+.pcard > .lay { position: absolute; inset: 0; transition: opacity .25s, visibility .25s; }
+/* resting: all five equal */
+.pc-rest { display: flex; flex-direction: column; padding: 22px 20px; gap: 12px; }
+.pc-rest .art { flex: 1; display: grid; place-content: center; gap: 12px; grid-template-columns: repeat(2, 64px); justify-items: center; }
+.pc-rest .art.n1 { grid-template-columns: 96px; } .pc-rest .art.n3 svg:nth-child(3) { grid-column: 1 / -1; }
+.pc-rest .art svg { width: 64px; height: 64px; border-radius: 15px; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--pc) 40%, transparent)); }
+.pc-rest .art.n1 svg { width: 96px; height: 96px; border-radius: 22px; }
+.pc-rest b { font: 400 18px/1.25 var(--f-display); letter-spacing: .08em; text-transform: uppercase; color: var(--fg); }
+.p-labs .pc-rest b, .p-labs .pc-min b, .p-labs .pc-full h2 { color: var(--labs); }
+.pc-rest i, .pc-min i { font: normal 11px var(--f-mono); color: var(--muted); }
+.pc-num { font: 11px var(--f-mono); color: var(--muted); letter-spacing: .06em; }
+/* slim: the others while one is open */
+.pc-min { display: flex; flex-direction: column; align-items: center; padding: 18px 0; gap: 16px; opacity: 0; visibility: hidden; }
+.pc-min svg { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+.pc-min b { writing-mode: vertical-rl; transform: rotate(180deg); font: 400 15px var(--f-display); letter-spacing: .14em; text-transform: uppercase; color: var(--fg); white-space: nowrap; }
+.pc-min i { margin-top: auto; }
+/* open */
+.pc-full { padding: 30px 34px; display: flex; flex-direction: column; opacity: 0; visibility: hidden; }
+.pc-full > div { width: 560px; max-width: 100%; display: flex; flex-direction: column; height: 100%; }
+.pc-full .tag { display: inline-block; margin-left: 10px; font: 400 10px var(--f-display); letter-spacing: .12em; text-transform: uppercase; color: var(--pc); border: 1px solid currentColor; border-radius: 4px; padding: 3px 7px; }
+.pc-full .art { display: flex; gap: 14px; margin: 26px 0 auto; }
+.pc-full .art svg { width: 88px; height: 88px; border-radius: 20px; filter: drop-shadow(0 0 20px color-mix(in srgb, var(--pc) 45%, transparent)); }
+.pc-full h2 { margin: 22px 0 10px; font: 400 clamp(28px, 3.4vw, 44px)/1.05 var(--f-display); letter-spacing: .08em; text-transform: uppercase; color: var(--fg); text-shadow: 0 0 24px color-mix(in srgb, var(--pc) 45%, transparent); }
+.pc-full p { margin: 0 0 14px; color: var(--muted); max-width: 46ch; }
+.pc-full ul { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pc-full li { font: 12px var(--f-mono); color: var(--fg); background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 5px; padding: 4px 8px; }
+.pc-full .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.deck[data-on] .pcard .pc-rest { opacity: 0; visibility: hidden; }
+.deck[data-on] .pcard:not(.on) .pc-min { opacity: 1; visibility: visible; transition-delay: .15s; }
+.deck[data-on] .pcard.on .pc-full { opacity: 1; visibility: visible; transition-delay: .2s; }
+@media (max-width: 760px) {
+  .deck { flex-direction: column; height: auto; gap: 10px; }
+  .pcard, .deck[data-on] .pcard, .deck[data-on] .pcard.on { flex: none; height: 74px; transition: height .45s cubic-bezier(.2, .8, .2, 1); }
+  .deck[data-on] .pcard.on { height: 430px; }
+  .pc-rest { display: none; }
+  .deck .pcard:not(.on) .pc-min { opacity: 1; visibility: visible; flex-direction: row; padding: 0 18px; }
+  .pc-min b { writing-mode: horizontal-tb; transform: none; font-size: 14px; }
+  .pc-min i { margin: 0 0 0 auto; }
+  .pc-full { padding: 22px 20px; }
+  .pc-full .art { margin: 18px 0 auto; } .pc-full .art svg { width: 60px; height: 60px; border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .pcard, .pcard > .lay { transition: none !important; } }
+</style>
 <style id="next-os-css">
 .next-os { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px 36px; align-items: center; padding: 30px 32px; border-radius: 16px; background: radial-gradient(90% 140% at 0% 0%, rgba(255, 46, 136, .12), transparent 60%), var(--panel); border: 1px dashed var(--systems, #ff2e88); scroll-margin-top: 70px; }
 .next-os .pk { display: grid; justify-items: center; gap: 10px; }
@@ -874,9 +938,11 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
   <div class="wrap">
     <a class="site-brand" href="index.html" aria-label="Null home"><svg class="nav-lockup" role="img" aria-label="Null" viewBox="20 20 2181 472"><path fill="#ffffff" fill-rule="evenodd" d="M256 20a236 236 0 1 1 0 472a236 236 0 1 1 0 -472ZM256 50a206 206 0 1 0 0 412a206 206 0 1 0 0 -412ZM248.0 150h38L186.0 362h-38ZM326.0 150h38L264.0 362h-38Z"/><g transform="translate(614.72 123.84)"><path fill="#ffffff" shape-rendering="crispEdges" d="M0.00 0.00h105.73v52.86h-105.73ZM211.46 0.00h105.73v52.86h-105.73ZM0.00 52.86h158.59v52.86h-158.59ZM211.46 52.86h105.73v52.86h-105.73ZM0.00 105.73h317.18v52.86h-317.18ZM0.00 158.59h105.73v52.86h-105.73ZM158.59 158.59h158.59v52.86h-158.59ZM0.00 211.46h105.73v52.86h-105.73ZM211.46 211.46h105.73v52.86h-105.73ZM422.91 0.00h105.73v52.86h-105.73ZM634.37 0.00h105.73v52.86h-105.73ZM422.91 52.86h105.73v52.86h-105.73ZM634.37 52.86h105.73v52.86h-105.73ZM422.91 105.73h105.73v52.86h-105.73ZM634.37 105.73h105.73v52.86h-105.73ZM422.91 158.59h105.73v52.86h-105.73ZM634.37 158.59h105.73v52.86h-105.73ZM422.91 211.46h317.18v52.86h-317.18ZM845.82 0.00h105.73v52.86h-105.73ZM845.82 52.86h105.73v52.86h-105.73ZM845.82 105.73h105.73v52.86h-105.73ZM845.82 158.59h105.73v52.86h-105.73ZM845.82 211.46h264.32v52.86h-264.32ZM1268.74 0.00h105.73v52.86h-105.73ZM1268.74 52.86h105.73v52.86h-105.73ZM1268.74 105.73h105.73v52.86h-105.73ZM1268.74 158.59h105.73v52.86h-105.73ZM1268.74 211.46h264.32v52.86h-264.32Z"/></g></svg></a>
     <nav class="site-nav" aria-label="Site">
-      <a class="fam f-suite" href="suite.html">Suite</a>
-      <a class="fam f-systems" href="systems.html">Systems</a>
-      <a class="fam f-labs" href="labs.html">Labs</a>
+      <a class="cat" href="operating-systems.html">OS</a>
+      <a class="cat" href="apps.html">Apps</a>
+      <a class="cat" href="search.html">Online</a>
+      <a class="cat" href="tools.html">Tools</a>
+      <a class="cat" href="labs.html">Labs</a>
       <a class="nav-dl" href="downloads.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
       <a href="docs.html">Docs</a>
       <a href="blog.html">Blog</a>
@@ -894,11 +960,54 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
       <p class="slogan-sub">By default. Nothing leaves your machine unless you turn on a feature that needs the internet, and <a href="data.html">here's the list</a>.</p>
       <a class="new-pill" href="#next-os" style="margin: 14px 0 0; align-self: center;"><b>NEW</b>A new Null OS is coming, built from bare-bones Linux &rsaquo;</a>
     </div>
-    <div class="paths">
-      <div class="path"><span class="n">PATH 1</span><h2>Try it in two minutes</h2><p>Install Null Notes, or <a href="scribe.html">Null Scribe</a> for meetings. No server, nothing to configure.</p><a class="btn primary" href="notes.html#download"><svg aria-hidden="true"><use href="#i-dl"/></svg>Get Null Notes</a></div>
-      <div class="path"><span class="n">PATH 2</span><h2>I have a server</h2><p>Run Null Drive on it with one command, then use Null Grid and the Drive app on your computers.</p><a class="btn primary" href="drive.html#docker"><svg aria-hidden="true"><use href="#i-go"/></svg>Set up Null Drive</a></div>
-      <div class="path"><span class="n">PATH 3</span><h2>Go all in</h2><p>Null OS: a Debian desktop with Null Grid and Null File built in. Minimal or Full.</p><a class="btn primary" href="os.html#download"><svg aria-hidden="true"><use href="#i-dl"/></svg>Get the Null OS ISO</a></div>
-    </div>
+    <section class="deck" id="deck" aria-label="Browse by category">
+      <article class="pcard p-systems" id="pc-os" tabindex="0" aria-label="Operating Systems: 3, one coming soon">
+        <div class="lay pc-rest" aria-hidden="true"><span class="pc-num">01</span><div class="art n2"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-os"/></svg><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-server"/></svg></div><b>Operating Systems</b><i>3, one coming soon</i></div>
+        <div class="lay pc-min" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-os"/></svg><b>Operating Systems</b><i>01</i></div>
+        <div class="lay pc-full"><div><div><span class="pc-num">01 / 05</span><span class="tag">New OS coming soon</span></div><div class="art"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-os"/></svg><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-server"/></svg></div><h2>Operating Systems</h2><p>Whole machines, set up the Null way. Today's Null OS and Null Server, plus a brand-new Null OS on the way.</p><ul><li>A new Null OS</li><li>Null OS 1.2.1</li><li>Null Server</li></ul><div class="ctas"><a class="btn primary" href="#os"><svg aria-hidden="true"><use href="#i-go"/></svg>See all 3</a><a class="btn ghost" href="operating-systems.html">Open the page</a></div></div></div>
+      </article>
+      <article class="pcard p-suite" id="pc-apps" tabindex="0" aria-label="Apps: 4 apps">
+        <div class="lay pc-rest" aria-hidden="true"><span class="pc-num">02</span><div class="art n4"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-grid"/></svg><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-notes"/></svg><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-drive"/></svg><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-scribe"/></svg></div><b>Apps</b><i>4 apps</i></div>
+        <div class="lay pc-min" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-grid"/></svg><b>Apps</b><i>02</i></div>
+        <div class="lay pc-full"><div><div><span class="pc-num">02 / 05</span><span class="tag">4 apps · Windows + Linux</span></div><div class="art"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-grid"/></svg><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-notes"/></svg><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-drive"/></svg><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-scribe"/></svg></div><h2>Apps</h2><p>Desktop apps that share one search and one sync. Nothing leaves your machine unless you turn it on.</p><ul><li>Null Grid</li><li>Null Notes</li><li>Null Drive</li><li>Null Scribe</li></ul><div class="ctas"><a class="btn primary" href="#apps"><svg aria-hidden="true"><use href="#i-go"/></svg>See all 4</a><a class="btn ghost" href="apps.html">Open the page</a></div></div></div>
+      </article>
+      <article class="pcard p-suite" id="pc-online" tabindex="0" aria-label="Online: 1 service">
+        <div class="lay pc-rest" aria-hidden="true"><span class="pc-num">03</span><div class="art n1"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-search"/></svg></div><b>Online</b><i>1 service</i></div>
+        <div class="lay pc-min" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-search"/></svg><b>Online</b><i>03</i></div>
+        <div class="lay pc-full"><div><div><span class="pc-num">03 / 05</span><span class="tag">Nothing to install</span></div><div class="art"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-search"/></svg></div><h2>Online</h2><p>Search your grid and the web from one box, in any browser.</p><ul><li>Null Search</li></ul><div class="ctas"><a class="btn primary" href="https://search.nullgrid.dev"><svg aria-hidden="true"><use href="#i-go"/></svg>Open Null Search</a><a class="btn ghost" href="search.html">How it works</a></div></div></div>
+      </article>
+      <article class="pcard p-systems" id="pc-tools" tabindex="0" aria-label="Linux Tools: 2 tools">
+        <div class="lay pc-rest" aria-hidden="true"><span class="pc-num">04</span><div class="art n2"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-file"/></svg><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-phosphor"/></svg></div><b>Linux Tools</b><i>2 tools</i></div>
+        <div class="lay pc-min" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-file"/></svg><b>Linux Tools</b><i>04</i></div>
+        <div class="lay pc-full"><div><div><span class="pc-num">04 / 05</span><span class="tag">2 tools · Linux</span></div><div class="art"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-file"/></svg><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-phosphor"/></svg></div><h2>Linux Tools</h2><p>Two file managers: one with windows and a mouse, one that lives in your terminal.</p><ul><li>Null File Neon</li><li>Null File Phosphor</li></ul><div class="ctas"><a class="btn primary" href="#tools"><svg aria-hidden="true"><use href="#i-go"/></svg>See both</a><a class="btn ghost" href="tools.html">Open the page</a></div></div></div>
+      </article>
+      <article class="pcard p-labs" id="pc-labs" tabindex="0" aria-label="Labs: 2 experiments">
+        <div class="lay pc-rest" aria-hidden="true"><span class="pc-num">05</span><div class="art n2"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-play"/></svg><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-short"/></svg></div><b>Labs</b><i>2 experiments</i></div>
+        <div class="lay pc-min" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-play"/></svg><b>Labs</b><i>05</i></div>
+        <div class="lay pc-full"><div><div><span class="pc-num">05 / 05</span><span class="tag">2 experiments</span></div><div class="art"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-play"/></svg><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-short"/></svg></div><h2><span class="t-labs">Labs</span></h2><p>Experiments that might become products. Fun first, polish second.</p><ul><li>Null Play</li><li>Null Short</li></ul><div class="ctas"><a class="btn primary" href="#labs"><svg aria-hidden="true"><use href="#i-go"/></svg>See both</a><a class="btn ghost" href="labs.html">Open the page</a></div></div></div>
+      </article>
+    </section>
+<script>
+// Category deck: open the poster under the mouse, focus or finger; the rest slim down.
+(() => {
+  const deck = document.getElementById("deck");
+  if (!deck) return;
+  const cards = [...deck.querySelectorAll(".pcard")];
+  const phone = matchMedia("(max-width: 760px)");
+  const open = c => { cards.forEach(x => x.classList.toggle("on", x === c)); if (c) deck.dataset.on = c.id; else delete deck.dataset.on; };
+  const rest = () => { if (phone.matches) return; if (!deck.contains(document.activeElement) || !document.activeElement.matches(":focus-visible")) open(null); };
+  cards.forEach(c => {
+    c.addEventListener("mouseenter", () => { if (!phone.matches) open(c); });
+    c.addEventListener("focusin", () => open(c));
+    c.addEventListener("click", e => { if (!c.classList.contains("on")) { e.preventDefault(); open(c); } });
+    c.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === c) { e.preventDefault(); open(c); } });
+  });
+  deck.addEventListener("mouseleave", rest);
+  deck.addEventListener("focusout", () => setTimeout(rest, 0));
+  const fit = () => { if (phone.matches && !deck.dataset.on) open(cards[0]); else if (!phone.matches) open(null); };
+  phone.addEventListener("change", fit); fit();
+})();
+</script>
   </div>
 </section>
 
@@ -928,42 +1037,9 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
 })();
 </script>
 
-<section class="sec" id="suite">
+<section class="sec" id="os">
   <div class="wrap fam-block">
-    <div class="fam-title"><h2 class="t-suite">Suite</h2><p>The apps that talk to each other.</p><a href="suite.html">More &rsaquo;</a></div>
-    <div class="pcs big">
-      <article class="pc fam-suite">
-        <div class="pc-top"><a href="grid.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-grid"/></svg></a><div><h3><a href="grid.html">Null Grid</a></h3><span class="v">v5.1.7</span></div></div>
-        <p>The browser that's a client for your own server.</p>
-        <div class="actions"><a class="get main" href="https://apps.microsoft.com/detail/9PL3D6SNHMLS"><svg aria-hidden="true"><use href="#i-store"/></svg>Microsoft Store</a><a class="get" href="https://github.com/Null0Grid/null-grid/releases/download/5.1.7/nullgrid-browser_5.1.7_amd64.deb" data-file="nullgrid-browser_5.1.7_amd64.deb"><svg aria-hidden="true"><use href="#i-dl"/></svg>.deb</a><a class="get" href="grid.html#download">All downloads</a></div>
-      </article>
-      <article class="pc fam-suite">
-        <div class="pc-top"><a href="search.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-search"/></svg></a><div><h3><a href="search.html">Null Search</a></h3><span class="v">live</span></div></div>
-        <p>Search your grid and the web from one box.</p>
-        <div class="actions"><a class="get main" href="https://search.nullgrid.dev"><svg aria-hidden="true"><use href="#i-go"/></svg>Open it</a><a class="get" href="search.html">How it works</a></div>
-      </article>
-      <article class="pc fam-suite">
-        <div class="pc-top"><a href="notes.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-notes"/></svg></a><div><h3><a href="notes.html">Null Notes</a></h3><span class="v">v5.1.1</span></div></div>
-        <p>Local notes that sync through your Drive.</p>
-        <div class="actions"><a class="get main" href="https://apps.microsoft.com/detail/9NW82T0G35QF"><svg aria-hidden="true"><use href="#i-store"/></svg>Microsoft Store</a><a class="get" href="https://github.com/Null0Grid/null-notes/releases/download/5.1.1/null-notes_5.1.1_amd64.deb" data-file="null-notes_5.1.1_amd64.deb"><svg aria-hidden="true"><use href="#i-dl"/></svg>.deb</a><a class="get" href="notes.html#download">All downloads</a></div>
-      </article>
-      <article class="pc fam-suite">
-        <div class="pc-top"><a href="drive.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-drive"/></svg></a><div><h3><a href="drive.html">Null Drive</a></h3><span class="v">v5.1.1</span></div></div>
-        <p>Self-hosted file sync: just you, your devices and your server.</p>
-        <div class="actions"><a class="get main" href="https://apps.microsoft.com/detail/9P3NQGJ8ZZMG"><svg aria-hidden="true"><use href="#i-store"/></svg>Microsoft Store</a><a class="get" href="https://github.com/Null0Grid/null-drive/releases/download/5.1.1/nulldrive-desktop_5.1.1_amd64.deb" data-file="nulldrive-desktop_5.1.1_amd64.deb"><svg aria-hidden="true"><use href="#i-dl"/></svg>.deb</a><a class="get" href="drive.html#download">All downloads</a></div>
-      </article>
-      <article class="pc fam-suite">
-        <div class="pc-top"><a href="scribe.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-scribe"/></svg></a><div><h3><a href="scribe.html">Null Scribe</a></h3><span class="v">v5.1.1</span></div></div>
-        <p>Record, transcribe and summarize, all on your machine.</p>
-        <div class="actions"><a class="get main" href="https://apps.microsoft.com/detail/9P2FHWTQPN6G"><svg aria-hidden="true"><use href="#i-store"/></svg>Microsoft Store</a><a class="get" href="https://github.com/Null0Grid/null-scribe/releases/download/v5.1.1/null-scribe_5.1.1_amd64.deb" data-file="null-scribe_5.1.1_amd64.deb"><svg aria-hidden="true"><use href="#i-dl"/></svg>.deb</a><a class="get" href="scribe.html#download">All downloads</a></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="systems">
-  <div class="wrap fam-block">
-    <div class="fam-title"><h2 class="t-systems">Systems</h2><p>The things that make the machine.</p><a href="systems.html">More &rsaquo;</a></div>
+    <div class="fam-title cat-title"><h2>Operating Systems</h2><span class="cnt">3, one coming soon</span><p>Whole machines, set up the Null way.</p><a href="operating-systems.html">More &rsaquo;</a></div>
 <article class="next-os" id="next-os">
       <div>
         <span class="badge">COMING SOON</span>
@@ -999,39 +1075,75 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
         <div class="who">PACKET · BT-0443</div>
       </div>
     </article>
-
-    <article class="spot">
-      <div>
-        <span class="badge">NULL OS 1.2.1</span>
-        <div class="kick">Debian 13 · KDE Plasma 6 · x64 PC</div>
-        <h2><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-os"/></svg><span>Null OS</span></h2>
-        <p>Debian and KDE, set up with Null Grid and Null File. Try it live from a USB stick, then install Minimal or Full.</p>
-        <div class="chips"><span>Minimal or Full</span><span>KDE Plasma 6</span><span>Null Grid</span><span>Null File</span><span>Docker · KVM</span><span>nmap · Wireshark</span></div>
-        <div class="ctas">
-          <a class="btn primary" href="os.html#download"><svg aria-hidden="true"><use href="#i-dl"/></svg>Download Null OS</a>
-          <a class="btn ghost" href="os.html"><svg aria-hidden="true"><use href="#i-go"/></svg>Watch the tour</a>
-        </div>
-      </div>
-      <a class="screen" href="os.html" aria-label="See Null OS">
-        <div class="screen-bar"><i></i><i></i><i></i><span>null os 1.2.1</span></div>
-        <img src="os-desktop.png" alt="The Null OS desktop" width="1280" height="800">
-      </a>
-    </article>
+    <div class="pc-stack">
       <article class="pc wide fam-systems">
-        <div class="pc-top"><a href="server.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-server"/></svg></a><div><h3><a href="server.html">Null Server</a></h3><span class="v">v1.1.0</span></div></div>
+        <div class="pc-top"><a href="os.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-os"/></svg></a><div><h3><a href="os.html">Null OS</a></h3><span class="v">v1.2.1 · Debian 13 · KDE Plasma 6</span></div><span class="ftag">Systems</span></div>
+        <p>Debian and KDE, set up with Null Grid and Null File. Try it live from a USB stick, then install Minimal or Full.</p>
+        <div class="actions"><a class="get main" href="os.html#download"><svg aria-hidden="true"><use href="#i-dl"/></svg>Download</a><a class="get" href="os.html"><svg aria-hidden="true"><use href="#i-go"/></svg>Watch the tour</a></div>
+      </article>
+      <article class="pc wide fam-systems">
+        <div class="pc-top"><a href="server.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-server"/></svg></a><div><h3><a href="server.html">Null Server</a></h3><span class="v">v1.1.0</span></div><span class="ftag">Systems</span></div>
         <p>Null OS for servers: Debian 13, no desktop, ready for Null Drive.</p>
         <div class="actions"><a class="get main" href="https://github.com/Null0Grid/null-server/releases/download/1.1.0/nullserver-1.1.0-trixie-amd64.iso"><svg aria-hidden="true"><use href="#i-dl"/></svg>ISO</a><a class="get" href="server.html#download">All downloads</a></div>
       </article>
-    <div class="pcs">
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="apps">
+  <div class="wrap fam-block">
+    <div class="fam-title cat-title"><h2>Apps</h2><span class="cnt">4 apps</span><p>Desktop apps for Windows and Linux that share one search and one sync.</p><a href="apps.html">More &rsaquo;</a></div>
+    <div class="pcs two">
+      <article class="pc fam-suite">
+        <div class="pc-top"><a href="grid.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-grid"/></svg></a><div><h3><a href="grid.html">Null Grid</a></h3><span class="v">v5.1.7</span></div><span class="ftag">Suite</span></div>
+        <p>The browser that's a client for your own server.</p>
+        <div class="actions"><a class="get main" href="https://apps.microsoft.com/detail/9PL3D6SNHMLS"><svg aria-hidden="true"><use href="#i-store"/></svg>Microsoft Store</a><a class="get" href="https://github.com/Null0Grid/null-grid/releases/download/5.1.7/nullgrid-browser_5.1.7_amd64.deb" data-file="nullgrid-browser_5.1.7_amd64.deb"><svg aria-hidden="true"><use href="#i-dl"/></svg>.deb</a><a class="get" href="grid.html#download">All downloads</a></div>
+      </article>
+      <article class="pc fam-suite">
+        <div class="pc-top"><a href="notes.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-notes"/></svg></a><div><h3><a href="notes.html">Null Notes</a></h3><span class="v">v5.1.1</span></div><span class="ftag">Suite</span></div>
+        <p>Local notes that sync through your Drive.</p>
+        <div class="actions"><a class="get main" href="https://apps.microsoft.com/detail/9NW82T0G35QF"><svg aria-hidden="true"><use href="#i-store"/></svg>Microsoft Store</a><a class="get" href="https://github.com/Null0Grid/null-notes/releases/download/5.1.1/null-notes_5.1.1_amd64.deb" data-file="null-notes_5.1.1_amd64.deb"><svg aria-hidden="true"><use href="#i-dl"/></svg>.deb</a><a class="get" href="notes.html#download">All downloads</a></div>
+      </article>
+      <article class="pc fam-suite">
+        <div class="pc-top"><a href="drive.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-drive"/></svg></a><div><h3><a href="drive.html">Null Drive</a></h3><span class="v">v5.1.1</span></div><span class="ftag">Suite</span></div>
+        <p>Self-hosted file sync: just you, your devices and your server.</p>
+        <div class="actions"><a class="get main" href="https://apps.microsoft.com/detail/9P3NQGJ8ZZMG"><svg aria-hidden="true"><use href="#i-store"/></svg>Microsoft Store</a><a class="get" href="https://github.com/Null0Grid/null-drive/releases/download/5.1.1/nulldrive-desktop_5.1.1_amd64.deb" data-file="nulldrive-desktop_5.1.1_amd64.deb"><svg aria-hidden="true"><use href="#i-dl"/></svg>.deb</a><a class="get" href="drive.html#download">All downloads</a></div>
+      </article>
+      <article class="pc fam-suite">
+        <div class="pc-top"><a href="scribe.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-scribe"/></svg></a><div><h3><a href="scribe.html">Null Scribe</a></h3><span class="v">v5.1.1</span></div><span class="ftag">Suite</span></div>
+        <p>Record, transcribe and summarize, all on your machine.</p>
+        <div class="actions"><a class="get main" href="https://apps.microsoft.com/detail/9P2FHWTQPN6G"><svg aria-hidden="true"><use href="#i-store"/></svg>Microsoft Store</a><a class="get" href="https://github.com/Null0Grid/null-scribe/releases/download/v5.1.1/null-scribe_5.1.1_amd64.deb" data-file="null-scribe_5.1.1_amd64.deb"><svg aria-hidden="true"><use href="#i-dl"/></svg>.deb</a><a class="get" href="scribe.html#download">All downloads</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="online">
+  <div class="wrap fam-block">
+    <div class="fam-title cat-title"><h2>Online</h2><span class="cnt">1 service</span><p>Nothing to install. Open it in any browser.</p><a href="search.html">How it works &rsaquo;</a></div>
+    <div class="pc-stack">
+      <article class="pc wide fam-suite">
+        <div class="pc-top"><a href="search.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-search"/></svg></a><div><h3><a href="search.html">Null Search</a></h3><span class="v">live · search.nullgrid.dev</span></div><span class="ftag">Suite</span></div>
+        <p>Search your grid and the web from one box. Nothing to install.</p>
+        <div class="actions"><a class="get main" href="https://search.nullgrid.dev"><svg aria-hidden="true"><use href="#i-go"/></svg>Open it</a><a class="get" href="search.html">How it works</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tools">
+  <div class="wrap fam-block">
+    <div class="fam-title cat-title"><h2>Linux Tools</h2><span class="cnt">2 tools</span><p>Small, sharp tools for your Linux desktop and terminal.</p><a href="tools.html">More &rsaquo;</a></div>
+    <div class="pcs two">
       <article class="pc fam-systems">
-        <div class="pc-top"><a href="short.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-short"/></svg></a><div><h3><a href="short.html">Null Short</a></h3><span class="v soon">coming soon</span></div></div>
-        <p>Hold a key, tap an arrow code, and the app opens.</p>
-        <div class="actions"><a class="get" href="short.html">Coming soon</a><a class="get" href="https://github.com/Null0Grid/null-short">GitHub</a></div>
+        <div class="pc-top"><a href="file.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-file"/></svg></a><div><h3><a href="file.html">Null File Neon</a></h3><span class="v">v1.2.0</span></div><span class="ftag">Systems</span></div>
+        <p>Windows and a mouse. Tabs, thumbnails, a graph of your folders and an encrypted Vault. The Null OS default.</p>
+        <div class="actions"><a class="get main" href="https://github.com/Null0Grid/null-file/releases/download/1.2.0/null-file_1.2.0_amd64.deb" data-file="null-file_1.2.0_amd64.deb"><svg aria-hidden="true"><use href="#i-dl"/></svg>.deb</a><a class="get" href="file.html#download">All downloads</a></div>
       </article>
       <article class="pc fam-systems">
-        <div class="pc-top"><a href="file.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-file"/></svg></a><div><h3><a href="file.html#types">Null File</a></h3><span class="v">two types: Neon and Phosphor</span></div></div>
-        <p>A file manager for Linux, in two types. Neon has windows and a mouse. Phosphor runs in your terminal.</p>
-        <div class="actions"><a class="get main" href="file.html"><svg aria-hidden="true"><use href="#i-go"/></svg>Neon</a><a class="get main" href="phosphor.html"><svg aria-hidden="true"><use href="#i-go"/></svg>Phosphor</a></div>
+        <div class="pc-top"><a href="phosphor.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-phosphor"/></svg></a><div><h3><a href="phosphor.html">Null File Phosphor</a></h3><span class="v">v0.1.0</span></div><span class="ftag">Systems</span></div>
+        <p>A file manager that lives in your terminal. Land on a picture and it shows.</p>
+        <div class="actions"><a class="get main" href="https://github.com/Null0Grid/null-file/releases/download/phosphor-0.1.0/null-file-phosphor_0.1.0_all.deb" data-file="null-file-phosphor_0.1.0_all.deb"><svg aria-hidden="true"><use href="#i-dl"/></svg>.deb</a><a class="get" href="phosphor.html#download">All downloads</a></div>
       </article>
     </div>
   </div>
@@ -1039,12 +1151,17 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
 
 <section class="sec" id="labs">
   <div class="wrap fam-block">
-    <div class="fam-title"><h2 class="t-labs">Labs</h2><p>Experiments. Fun first, polish second.</p><a href="labs.html">More &rsaquo;</a></div>
-    <div class="pcs">
+    <div class="fam-title cat-title"><h2><span class=t-labs>Labs</span></h2><span class="cnt">2 experiments</span><p>Experiments. Fun first, polish second.</p><a href="labs.html">More &rsaquo;</a></div>
+    <div class="pcs two">
       <article class="pc fam-labs">
-        <div class="pc-top"><a href="play.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-play"/></svg></a><div><h3><a href="play.html">Null Play</a></h3><span class="v">v1.1.0</span></div></div>
+        <div class="pc-top"><a href="play.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-play"/></svg></a><div><h3><a href="play.html">Null Play</a></h3><span class="v">v1.1.0</span></div><span class="ftag">Labs</span></div>
         <p>Your whole game library in one launcher.</p>
         <div class="actions"><a class="get main" href="https://github.com/Null0Grid/null-play/releases/download/1.1.0/null-play_1.1.0_amd64.deb" data-file="null-play_1.1.0_amd64.deb"><svg aria-hidden="true"><use href="#i-dl"/></svg>.deb</a><a class="get" href="play.html#download">All downloads</a></div>
+      </article>
+      <article class="pc fam-labs">
+        <div class="pc-top"><a href="short.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-short"/></svg></a><div><h3><a href="short.html">Null Short</a></h3><span class="v soon">coming soon</span></div><span class="ftag">Labs</span></div>
+        <p>Hold a key, tap an arrow code, and the app opens.</p>
+        <div class="actions"><a class="get" href="short.html">Coming soon</a><a class="get" href="https://github.com/Null0Grid/null-short">GitHub</a></div>
       </article>
     </div>
   </div>
@@ -1052,7 +1169,7 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
 <footer>
   <div class="wrap">
     <span class="foot-copy"><svg class="mark-sm" aria-hidden="true" viewBox="0 0 512 512"><path fill="#ffffff" fill-rule="evenodd" d="M256 20a236 236 0 1 1 0 472a236 236 0 1 1 0 -472ZM256 50a206 206 0 1 0 0 412a206 206 0 1 0 0 -412ZM248.0 150h38L186.0 362h-38ZM326.0 150h38L264.0 362h-38Z"/></svg>© NULL LABS. All rights reserved.</span>
-    <span><a href="suite.html">Suite</a> · <a href="systems.html">Systems</a> · <a href="labs.html">Labs</a> · <a href="downloads.html">Download</a> · <a href="docs.html">Docs</a> · <a href="blog.html">Blog</a> · <a href="about.html">About</a> · <a href="data.html">Data stance</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/Null0Grid">GitHub</a></span>
+    <span><a href="operating-systems.html">Operating Systems</a> · <a href="apps.html">Apps</a> · <a href="search.html">Online</a> · <a href="tools.html">Linux Tools</a> · <a href="labs.html">Labs</a> · <a href="downloads.html">Download</a> · <a href="docs.html">Docs</a> · <a href="blog.html">Blog</a> · <a href="about.html">About</a> · <a href="data.html">Data stance</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/Null0Grid">GitHub</a></span>
   </div>
 </footer>
 <script>

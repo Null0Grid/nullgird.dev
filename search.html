@@ -727,6 +727,17 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .foot-copy { font: 400 12px var(--f-display); letter-spacing: .08em; color: var(--fg); }
 </style>
+<style id="cats-css">
+/* Five categories (Dec 2026). Family colors stay as small tags on cards. */
+.site-nav a.cat { font-family: var(--f-display); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg); }
+.site-nav a.cat[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--fg); }
+.ftag { flex: none; align-self: flex-start; font: 400 10px var(--f-display); letter-spacing: .1em; text-transform: uppercase; color: var(--fc); border: 1px solid currentColor; border-radius: 4px; padding: 3px 7px; opacity: .85; }
+.cat-title h2 { color: var(--fg); }
+.cat-title .cnt { font: 12px var(--f-mono); color: var(--muted); }
+.pcs.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.pcs.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.pc-stack { display: grid; gap: 16px; }
+</style>
 </head>
 <body>
 <svg class="sym" aria-hidden="true" focusable="false">
@@ -810,9 +821,11 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
   <div class="wrap">
     <a class="site-brand" href="index.html" aria-label="Null home"><svg class="nav-lockup" role="img" aria-label="Null" viewBox="20 20 2181 472"><path fill="#ffffff" fill-rule="evenodd" d="M256 20a236 236 0 1 1 0 472a236 236 0 1 1 0 -472ZM256 50a206 206 0 1 0 0 412a206 206 0 1 0 0 -412ZM248.0 150h38L186.0 362h-38ZM326.0 150h38L264.0 362h-38Z"/><g transform="translate(614.72 123.84)"><path fill="#ffffff" shape-rendering="crispEdges" d="M0.00 0.00h105.73v52.86h-105.73ZM211.46 0.00h105.73v52.86h-105.73ZM0.00 52.86h158.59v52.86h-158.59ZM211.46 52.86h105.73v52.86h-105.73ZM0.00 105.73h317.18v52.86h-317.18ZM0.00 158.59h105.73v52.86h-105.73ZM158.59 158.59h158.59v52.86h-158.59ZM0.00 211.46h105.73v52.86h-105.73ZM211.46 211.46h105.73v52.86h-105.73ZM422.91 0.00h105.73v52.86h-105.73ZM634.37 0.00h105.73v52.86h-105.73ZM422.91 52.86h105.73v52.86h-105.73ZM634.37 52.86h105.73v52.86h-105.73ZM422.91 105.73h105.73v52.86h-105.73ZM634.37 105.73h105.73v52.86h-105.73ZM422.91 158.59h105.73v52.86h-105.73ZM634.37 158.59h105.73v52.86h-105.73ZM422.91 211.46h317.18v52.86h-317.18ZM845.82 0.00h105.73v52.86h-105.73ZM845.82 52.86h105.73v52.86h-105.73ZM845.82 105.73h105.73v52.86h-105.73ZM845.82 158.59h105.73v52.86h-105.73ZM845.82 211.46h264.32v52.86h-264.32ZM1268.74 0.00h105.73v52.86h-105.73ZM1268.74 52.86h105.73v52.86h-105.73ZM1268.74 105.73h105.73v52.86h-105.73ZM1268.74 158.59h105.73v52.86h-105.73ZM1268.74 211.46h264.32v52.86h-264.32Z"/></g></svg></a>
     <nav class="site-nav" aria-label="Site">
-      <a class="fam f-suite" href="suite.html" aria-current="page">Suite</a>
-      <a class="fam f-systems" href="systems.html">Systems</a>
-      <a class="fam f-labs" href="labs.html">Labs</a>
+      <a class="cat" href="operating-systems.html">OS</a>
+      <a class="cat" href="apps.html">Apps</a>
+      <a class="cat" href="search.html" aria-current="page">Online</a>
+      <a class="cat" href="tools.html">Tools</a>
+      <a class="cat" href="labs.html">Labs</a>
       <a class="nav-dl" href="downloads.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
       <a href="docs.html">Docs</a>
       <a href="blog.html">Blog</a>
@@ -825,7 +838,7 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
   <div class="wrap">
     <div class="hero-copy">
       <h1>Null Search</h1>
-      <a class="fam-badge f-suite" href="suite.html">Suite</a>
+      <a class="fam-badge f-suite" href="index.html#online">Suite</a>
       <p class="tagline">Search your grid and the web from one box.</p>
       <div class="ctas"><a class="btn primary" data-link="search" href="https://search.nullgrid.dev"><svg aria-hidden="true"><use href="#i-go"/></svg>Open search.nullgrid.dev</a><a class="btn ghost" href="grid.html">Get Null Grid</a></div>
       <p class="sub">Nothing to install and nothing to sign up for.</p>
@@ -844,7 +857,7 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
 <footer>
   <div class="wrap">
     <span class="foot-copy"><svg class="mark-sm" aria-hidden="true" viewBox="0 0 512 512"><path fill="#ffffff" fill-rule="evenodd" d="M256 20a236 236 0 1 1 0 472a236 236 0 1 1 0 -472ZM256 50a206 206 0 1 0 0 412a206 206 0 1 0 0 -412ZM248.0 150h38L186.0 362h-38ZM326.0 150h38L264.0 362h-38Z"/></svg>© NULL LABS. All rights reserved.</span>
-    <span><a href="suite.html">Suite</a> · <a href="systems.html">Systems</a> · <a href="labs.html">Labs</a> · <a href="downloads.html">Download</a> · <a href="docs.html">Docs</a> · <a href="blog.html">Blog</a> · <a href="about.html">About</a> · <a href="data.html">Data stance</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/Null0Grid">GitHub</a></span>
+    <span><a href="operating-systems.html">Operating Systems</a> · <a href="apps.html">Apps</a> · <a href="search.html">Online</a> · <a href="tools.html">Linux Tools</a> · <a href="labs.html">Labs</a> · <a href="downloads.html">Download</a> · <a href="docs.html">Docs</a> · <a href="blog.html">Blog</a> · <a href="about.html">About</a> · <a href="data.html">Data stance</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/Null0Grid">GitHub</a></span>
   </div>
 </footer>
 <script>

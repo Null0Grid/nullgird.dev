@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Null Labs</title>
+<title>Labs · Null</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
@@ -727,6 +727,131 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .foot-copy { font: 400 12px var(--f-display); letter-spacing: .08em; color: var(--fg); }
 </style>
+<style id="cats-css">
+/* Five categories (Dec 2026). Family colors stay as small tags on cards. */
+.site-nav a.cat { font-family: var(--f-display); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg); }
+.site-nav a.cat[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--fg); }
+.ftag { flex: none; align-self: flex-start; font: 400 10px var(--f-display); letter-spacing: .1em; text-transform: uppercase; color: var(--fc); border: 1px solid currentColor; border-radius: 4px; padding: 3px 7px; opacity: .85; }
+.cat-title h2 { color: var(--fg); }
+.cat-title .cnt { font: 12px var(--f-mono); color: var(--muted); }
+.pcs.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.pcs.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.pc-stack { display: grid; gap: 16px; }
+</style>
+<style id="poster-css">
+/* Category deck: five tall posters. Hover (or focus, or tap) one and it opens wide; the rest slim down. */
+.deck { display: flex; gap: 12px; height: 500px; margin-top: 26px; text-align: left; width: 100%; min-width: 0; align-self: stretch; }
+.pcard { --pc: var(--fg); position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 16px; border: 1px solid var(--line); cursor: pointer; outline: none;
+  background: radial-gradient(140% 70% at 50% 0%, color-mix(in srgb, var(--pc) 22%, transparent), transparent 62%), repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 2px, transparent 2px 4px), linear-gradient(175deg, #171a28, #0b0d14);
+  box-shadow: 0 18px 40px rgba(0,0,0,.4); transition: flex-grow .55s cubic-bezier(.2, .8, .2, 1), border-color .3s, box-shadow .3s; }
+.pcard.p-systems { --pc: var(--systems); } .pcard.p-suite { --pc: var(--suite); } .pcard.p-labs { --pc: var(--labs); }
+.pcard:focus-visible { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--pc); }
+.deck[data-on] .pcard { flex-grow: .5; }
+.deck[data-on] .pcard.on { flex-grow: 3.4; border-color: color-mix(in srgb, var(--pc) 55%, var(--line)); box-shadow: 0 22px 50px rgba(0,0,0,.5), 0 0 40px color-mix(in srgb, var(--pc) 18%, transparent); }
+.pcard > .lay { position: absolute; inset: 0; transition: opacity .25s, visibility .25s; }
+/* resting: all five equal */
+.pc-rest { display: flex; flex-direction: column; padding: 22px 20px; gap: 12px; }
+.pc-rest .art { flex: 1; display: grid; place-content: center; gap: 12px; grid-template-columns: repeat(2, 64px); justify-items: center; }
+.pc-rest .art.n1 { grid-template-columns: 96px; } .pc-rest .art.n3 svg:nth-child(3) { grid-column: 1 / -1; }
+.pc-rest .art svg { width: 64px; height: 64px; border-radius: 15px; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--pc) 40%, transparent)); }
+.pc-rest .art.n1 svg { width: 96px; height: 96px; border-radius: 22px; }
+.pc-rest b { font: 400 18px/1.25 var(--f-display); letter-spacing: .08em; text-transform: uppercase; color: var(--fg); }
+.p-labs .pc-rest b, .p-labs .pc-min b, .p-labs .pc-full h2 { color: var(--labs); }
+.pc-rest i, .pc-min i { font: normal 11px var(--f-mono); color: var(--muted); }
+.pc-num { font: 11px var(--f-mono); color: var(--muted); letter-spacing: .06em; }
+/* slim: the others while one is open */
+.pc-min { display: flex; flex-direction: column; align-items: center; padding: 18px 0; gap: 16px; opacity: 0; visibility: hidden; }
+.pc-min svg { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+.pc-min b { writing-mode: vertical-rl; transform: rotate(180deg); font: 400 15px var(--f-display); letter-spacing: .14em; text-transform: uppercase; color: var(--fg); white-space: nowrap; }
+.pc-min i { margin-top: auto; }
+/* open */
+.pc-full { padding: 30px 34px; display: flex; flex-direction: column; opacity: 0; visibility: hidden; }
+.pc-full > div { width: 560px; max-width: 100%; display: flex; flex-direction: column; height: 100%; }
+.pc-full .tag { display: inline-block; margin-left: 10px; font: 400 10px var(--f-display); letter-spacing: .12em; text-transform: uppercase; color: var(--pc); border: 1px solid currentColor; border-radius: 4px; padding: 3px 7px; }
+.pc-full .art { display: flex; gap: 14px; margin: 26px 0 auto; }
+.pc-full .art svg { width: 88px; height: 88px; border-radius: 20px; filter: drop-shadow(0 0 20px color-mix(in srgb, var(--pc) 45%, transparent)); }
+.pc-full h2 { margin: 22px 0 10px; font: 400 clamp(28px, 3.4vw, 44px)/1.05 var(--f-display); letter-spacing: .08em; text-transform: uppercase; color: var(--fg); text-shadow: 0 0 24px color-mix(in srgb, var(--pc) 45%, transparent); }
+.pc-full p { margin: 0 0 14px; color: var(--muted); max-width: 46ch; }
+.pc-full ul { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pc-full li { font: 12px var(--f-mono); color: var(--fg); background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 5px; padding: 4px 8px; }
+.pc-full .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.deck[data-on] .pcard .pc-rest { opacity: 0; visibility: hidden; }
+.deck[data-on] .pcard:not(.on) .pc-min { opacity: 1; visibility: visible; transition-delay: .15s; }
+.deck[data-on] .pcard.on .pc-full { opacity: 1; visibility: visible; transition-delay: .2s; }
+@media (max-width: 760px) {
+  .deck { flex-direction: column; height: auto; gap: 10px; }
+  .pcard, .deck[data-on] .pcard, .deck[data-on] .pcard.on { flex: none; height: 74px; transition: height .45s cubic-bezier(.2, .8, .2, 1); }
+  .deck[data-on] .pcard.on { height: 470px; }
+  .pc-rest { display: none; }
+  .deck .pcard:not(.on) .pc-min { opacity: 1; visibility: visible; flex-direction: row; padding: 0 18px; }
+  .pc-min b { writing-mode: horizontal-tb; transform: none; font-size: 14px; }
+  .pc-min i { margin: 0 0 0 auto; }
+  .pc-full { padding: 22px 20px; }
+  .pc-full .art { margin: 18px 0 auto; } .pc-full .art svg { width: 60px; height: 60px; border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .pcard, .pcard > .lay { transition: none !important; } }
+</style>
+<style id="next-os-css">
+.next-os { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px 36px; align-items: center; padding: 30px 32px; border-radius: 16px; background: radial-gradient(90% 140% at 0% 0%, rgba(255, 46, 136, .12), transparent 60%), var(--panel); border: 1px dashed var(--systems, #ff2e88); scroll-margin-top: 70px; }
+.next-os .pk { display: grid; justify-items: center; gap: 10px; }
+.next-os .bubble { position: relative; max-width: 230px; padding: 10px 14px; background: var(--bg); border: 2px solid var(--cyan); font: 13px/1.45 var(--f-mono); color: var(--fg); box-shadow: 0 0 0 3px var(--bg), 0 0 20px rgba(255, 46, 136, .25); }
+.next-os .bubble::after { content: ""; position: absolute; left: 50%; bottom: -11px; width: 14px; height: 10px; margin-left: -7px; background: var(--cyan); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.next-os .bot { width: 98px; height: 112px; image-rendering: pixelated; filter: drop-shadow(0 0 10px rgba(0, 229, 255, .4)); }
+.next-os .who { font: 11px var(--f-mono); color: var(--muted); letter-spacing: .06em; }
+.next-os .badge { display: inline-block; font: 400 12px var(--f-display); letter-spacing: .1em; color: var(--bg); background: var(--systems, #ff2e88); padding: 4px 10px; border-radius: 4px; }
+.next-os .kick { margin-top: 10px; font: 13px var(--f-mono); color: var(--muted); }
+.next-os h2 { margin: 6px 0 10px; font: 400 clamp(30px, 5vw, 48px)/1.05 var(--f-display); letter-spacing: .02em; }
+.next-os p { margin: 0; color: var(--muted); max-width: 62ch; }
+.next-os ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px 26px; }
+.next-os li { display: grid; grid-template-columns: 22px minmax(0, 1fr); color: var(--fg); font-size: 15px; }
+.next-os li::before { content: "//"; font: 500 12px/1.9 var(--f-mono); color: var(--systems, #ff2e88); }
+.next-os li code { font: 13px var(--f-mono); color: var(--cyan); }
+.next-os .foot { margin-top: 16px; font-size: 14px; }
+@media (max-width: 720px) { .next-os { grid-template-columns: minmax(0, 1fr); padding: 22px; } }
+.np-band { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 16px 20px; border: 1px dashed var(--systems, #ff2e88); border-radius: 12px; background: var(--panel); font-size: 15px; color: var(--muted); }
+.np-band b { font: 400 12px var(--f-display); letter-spacing: .1em; color: var(--bg); background: var(--systems, #ff2e88); padding: 3px 8px; border-radius: 4px; }
+.np-band strong { color: var(--fg); }
+.next-os { overflow: hidden; grid-template-columns: minmax(0, 1fr) !important; padding-bottom: 0 !important; }
+.next-os .pk-lane { position: relative; height: 196px; margin: 8px -32px 0; border-top: 1px dashed rgba(255, 46, 136, .35); background: linear-gradient(to top, rgba(0, 229, 255, .06), transparent 70%); }
+.next-os .pk-lane .bubble { position: absolute; left: 112px; top: 10px; max-width: 260px; }
+.next-os .pk-lane .bubble::after { left: 38px; }
+.next-os .stack { position: absolute; left: 32px; bottom: 14px; width: 66px; height: 96px; image-rendering: pixelated; }
+.next-os .pk-lane .who { position: absolute; left: 24px; bottom: -2px; }
+.next-os .mover { position: absolute; bottom: 10px; left: 108px; width: 84px; height: 96px; }
+.next-os .mover .bot { width: 84px; height: 96px; display: block; }
+.next-os .lB, .next-os .empty { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .next-os .lA { animation: pk-la .5s steps(1) infinite; }
+  .next-os .lB { animation: pk-lb .5s steps(1) infinite; }
+  .next-os .walker { animation: pk-bob .5s steps(1) infinite; }
+  .next-os .mover { animation: pk-trip 9s linear infinite; }
+  .next-os .mover .bot { animation: pk-face 9s steps(1) infinite; }
+  .next-os .carry { animation: pk-carry 9s steps(1) infinite; }
+  .next-os .empty { animation: pk-empty 9s steps(1) infinite; }
+  @keyframes pk-la { 50% { visibility: hidden; } }
+  @keyframes pk-lb { 50% { visibility: visible; } }
+  @keyframes pk-bob { 50% { transform: translateY(-.35px); } }
+  /* 0–6%: grab a box · 6–44%: carry it off the right edge · 44–52%: off screen · 52–92%: walk back empty · 92–100%: at the stack */
+  @keyframes pk-trip { 0%, 6% { left: 108px; } 44% { left: calc(100% + 40px); } 52% { left: calc(100% + 40px); } 92%, 100% { left: 108px; } }
+  @keyframes pk-face { 0% { transform: none; } 48% { transform: scaleX(-1); } 92% { transform: none; } }
+  @keyframes pk-carry { 0% { visibility: visible; } 48% { visibility: hidden; } 94% { visibility: visible; } }
+  @keyframes pk-empty { 0% { visibility: hidden; } 48% { visibility: visible; } 94% { visibility: hidden; } }
+}
+@media (max-width: 720px) { .next-os .pk-lane { margin: 8px -22px 0; } .next-os .pk-lane .bubble { max-width: calc(100% - 124px); font-size: 12px; } }
+
+/* Null File Phosphor banner */
+.nfp { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 30px 38px; align-items: center; padding: 34px; border: 1px solid rgba(0, 229, 255, .45); border-radius: 16px; overflow: hidden; background: radial-gradient(90% 130% at 0% 0%, rgba(255, 46, 136, .16), transparent 60%), radial-gradient(90% 130% at 100% 100%, rgba(0, 229, 255, .16), transparent 60%), var(--panel); }
+.nfp .badge { display: inline-block; font: 400 12px var(--f-display); letter-spacing: .1em; color: var(--bg); background: var(--systems, #ff2e88); padding: 4px 10px; border-radius: 4px; }
+.nfp h2 { margin: 14px 0 12px; font: 400 clamp(30px, 4vw, 44px)/1.06 var(--f-display); letter-spacing: .02em; }
+.nfp h2 span { color: var(--cyan); }
+.nfp p { margin: 0 0 18px; color: var(--muted); font-size: 16px; max-width: 44ch; }
+.nfp .keys { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 22px; }
+.nfp kbd { font: 500 13px var(--f-mono); min-width: 30px; text-align: center; padding: 4px 8px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; }
+.nfp .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.nfp .screen { display: block; text-decoration: none; color: inherit; min-width: 0; box-shadow: 0 0 0 1px rgba(0, 229, 255, .25), 0 0 46px rgba(0, 229, 255, .16); }
+.nfp .screen video { display: block; width: 100%; height: auto; }
+@media (max-width: 860px) { .nfp { grid-template-columns: minmax(0, 1fr); padding: 22px; } }
+</style>
 </head>
 <body>
 <svg class="sym" aria-hidden="true" focusable="false">
@@ -778,7 +903,10 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
   <symbol id="logo-scribe" viewBox="0 0 1024 1024">
     <g clip-path="url(#tile1024)"><rect width="1024" height="1024" fill="#08090c"/><path d="M240 200 H784 Q874 200 874 290 V610 Q874 700 784 700 H420 L280 830 V700 H240 Q150 700 150 610 V290 Q150 200 240 200 Z" fill="none" stroke="#00e5ff" stroke-width="24" stroke-linejoin="round" filter="url(#lg-sq)"/><polyline points="226,450 296,450 330,366 372,538 414,326 456,574 494,402 528,450 566,450" fill="none" stroke="#ff2e88" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" filter="url(#lg-pk)"/><g fill="#00e8ff" filter="url(#lg-sl)"><polygon points="652,330 700,330 652,570 604,570"/><polygon points="750,330 798,330 750,570 702,570"/></g></g>
   </symbol>
-  <symbol id="logo-file" viewBox="0 0 1024 1024">
+  <symbol id="logo-phosphor" viewBox="0 0 1024 1024">
+    <g clip-path="url(#tile1024)"><rect width="1024" height="1024" fill="#08090c"/><path d="M208 300 Q208 256 252 256 H412 Q436 256 452 276 L492 324 H772 Q816 324 816 368 V724 Q816 768 772 768 H252 Q208 768 208 724 Z" fill="none" stroke="#39ff88" stroke-width="26" stroke-linejoin="round" filter="url(#lg-gn)"/><polyline points="306,446 396,536 306,626" fill="none" stroke="#39ff88" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/><g fill="#00e8ff" filter="url(#lg-sl)"><polygon points="520,436 572,436 508,650 456,650"/><polygon points="624,436 676,436 612,650 560,650"/></g><rect x="676" y="612" width="84" height="38" rx="5" fill="#ff2e88"/></g>
+  </symbol>
+<symbol id="logo-file" viewBox="0 0 1024 1024">
     <g clip-path="url(#tile1024)"><rect width="1024" height="1024" fill="#08090c"/><path d="M208 300 Q208 256 252 256 H412 Q436 256 452 276 L492 324 H772 Q816 324 816 368 V724 Q816 768 772 768 H252 Q208 768 208 724 Z" fill="none" stroke="#00e5ff" stroke-width="26" stroke-linejoin="round" filter="url(#lg-sq)"/><g fill="#00e8ff" filter="url(#lg-sl)"><polygon points="392,472 456,472 408,692 344,692"/><polygon points="520,472 584,472 536,692 472,692"/></g><g fill="#2f5b66"><circle cx="648" cy="524" r="18"/><circle cx="704" cy="600" r="18"/><circle cx="648" cy="676" r="18"/><path d="M648 524 L704 600 L648 676" stroke="#2f5b66" stroke-width="10" fill="none"/></g></g>
   </symbol>
   <symbol id="logo-os" viewBox="0 0 1024 1024">
@@ -810,9 +938,11 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
   <div class="wrap">
     <a class="site-brand" href="index.html" aria-label="Null home"><svg class="nav-lockup" role="img" aria-label="Null" viewBox="20 20 2181 472"><path fill="#ffffff" fill-rule="evenodd" d="M256 20a236 236 0 1 1 0 472a236 236 0 1 1 0 -472ZM256 50a206 206 0 1 0 0 412a206 206 0 1 0 0 -412ZM248.0 150h38L186.0 362h-38ZM326.0 150h38L264.0 362h-38Z"/><g transform="translate(614.72 123.84)"><path fill="#ffffff" shape-rendering="crispEdges" d="M0.00 0.00h105.73v52.86h-105.73ZM211.46 0.00h105.73v52.86h-105.73ZM0.00 52.86h158.59v52.86h-158.59ZM211.46 52.86h105.73v52.86h-105.73ZM0.00 105.73h317.18v52.86h-317.18ZM0.00 158.59h105.73v52.86h-105.73ZM158.59 158.59h158.59v52.86h-158.59ZM0.00 211.46h105.73v52.86h-105.73ZM211.46 211.46h105.73v52.86h-105.73ZM422.91 0.00h105.73v52.86h-105.73ZM634.37 0.00h105.73v52.86h-105.73ZM422.91 52.86h105.73v52.86h-105.73ZM634.37 52.86h105.73v52.86h-105.73ZM422.91 105.73h105.73v52.86h-105.73ZM634.37 105.73h105.73v52.86h-105.73ZM422.91 158.59h105.73v52.86h-105.73ZM634.37 158.59h105.73v52.86h-105.73ZM422.91 211.46h317.18v52.86h-317.18ZM845.82 0.00h105.73v52.86h-105.73ZM845.82 52.86h105.73v52.86h-105.73ZM845.82 105.73h105.73v52.86h-105.73ZM845.82 158.59h105.73v52.86h-105.73ZM845.82 211.46h264.32v52.86h-264.32ZM1268.74 0.00h105.73v52.86h-105.73ZM1268.74 52.86h105.73v52.86h-105.73ZM1268.74 105.73h105.73v52.86h-105.73ZM1268.74 158.59h105.73v52.86h-105.73ZM1268.74 211.46h264.32v52.86h-264.32Z"/></g></svg></a>
     <nav class="site-nav" aria-label="Site">
-      <a class="fam f-suite" href="suite.html">Suite</a>
-      <a class="fam f-systems" href="systems.html">Systems</a>
-      <a class="fam f-labs" href="labs.html" aria-current="page">Labs</a>
+      <a class="cat" href="operating-systems.html">OS</a>
+      <a class="cat" href="apps.html">Apps</a>
+      <a class="cat" href="search.html">Online</a>
+      <a class="cat" href="tools.html">Tools</a>
+      <a class="cat" href="labs.html" aria-current="page">Labs</a>
       <a class="nav-dl" href="downloads.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
       <a href="docs.html">Docs</a>
       <a href="blog.html">Blog</a>
@@ -825,16 +955,21 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
   <div class="wrap">
     <div class="eyebrow">&gt; labs</div>
     <h1><span class="t-labs">Labs</span></h1>
-    <p class="lede">Experiments: things that might become products. Fun first, polish second. Anything that graduates moves to Suite or Systems.</p>
+    <p class="lede">Experiments: things that might become products. Fun first, polish second.</p>
   </div>
 </section>
 <section class="sec">
-  <div class="wrap">
-    <div class="pcs">
+  <div class="wrap fam-block">
+    <div class="pcs two">
       <article class="pc fam-labs">
-        <div class="pc-top"><a href="play.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-play"/></svg></a><div><h3><a href="play.html">Null Play</a></h3><span class="v">v1.1.0</span></div></div>
+        <div class="pc-top"><a href="play.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-play"/></svg></a><div><h3><a href="play.html">Null Play</a></h3><span class="v">v1.1.0</span></div><span class="ftag">Labs</span></div>
         <p>Your whole game library in one launcher.</p>
         <div class="actions"><a class="get main" href="https://github.com/Null0Grid/null-play/releases/download/1.1.0/null-play_1.1.0_amd64.deb" data-file="null-play_1.1.0_amd64.deb"><svg aria-hidden="true"><use href="#i-dl"/></svg>.deb</a><a class="get" href="play.html#download">All downloads</a></div>
+      </article>
+      <article class="pc fam-labs">
+        <div class="pc-top"><a href="short.html" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1024 1024"><use href="#logo-short"/></svg></a><div><h3><a href="short.html">Null Short</a></h3><span class="v soon">coming soon</span></div><span class="ftag">Labs</span></div>
+        <p>Hold a key, tap an arrow code, and the app opens.</p>
+        <div class="actions"><a class="get" href="short.html">Coming soon</a><a class="get" href="https://github.com/Null0Grid/null-short">GitHub</a></div>
       </article>
     </div>
   </div>
@@ -842,7 +977,7 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
 <footer>
   <div class="wrap">
     <span class="foot-copy"><svg class="mark-sm" aria-hidden="true" viewBox="0 0 512 512"><path fill="#ffffff" fill-rule="evenodd" d="M256 20a236 236 0 1 1 0 472a236 236 0 1 1 0 -472ZM256 50a206 206 0 1 0 0 412a206 206 0 1 0 0 -412ZM248.0 150h38L186.0 362h-38ZM326.0 150h38L264.0 362h-38Z"/></svg>© NULL LABS. All rights reserved.</span>
-    <span><a href="suite.html">Suite</a> · <a href="systems.html">Systems</a> · <a href="labs.html">Labs</a> · <a href="downloads.html">Download</a> · <a href="docs.html">Docs</a> · <a href="blog.html">Blog</a> · <a href="about.html">About</a> · <a href="data.html">Data stance</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/Null0Grid">GitHub</a></span>
+    <span><a href="operating-systems.html">Operating Systems</a> · <a href="apps.html">Apps</a> · <a href="search.html">Online</a> · <a href="tools.html">Linux Tools</a> · <a href="labs.html">Labs</a> · <a href="downloads.html">Download</a> · <a href="docs.html">Docs</a> · <a href="blog.html">Blog</a> · <a href="about.html">About</a> · <a href="data.html">Data stance</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/Null0Grid">GitHub</a></span>
   </div>
 </footer>
 <script>
