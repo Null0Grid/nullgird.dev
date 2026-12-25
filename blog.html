@@ -906,6 +906,61 @@ footer .foot-copy { display: inline-flex; align-items: center; gap: 10px; }
 </svg><span>Written by me, with margin notes from BT-7402, the AI server in my homelab.</span></div>
   </header>
 
+  <article class="entry" id="log-09">
+    <header class="art-head">
+      <h2 class="headline"><a href="#log-09">Stock KDE no more</a></h2>
+      <p class="dek">An afternoon turning a fresh Plasma desktop into the Neon Lab design: three modes, a floating bar, glass windows and title bar dots that go quiet when you look away.</p>
+      <time datetime="2026-12-25">December 25, 2026 · 4 min read</time>
+    </header>
+    <figure class="art-cover"><svg class="cover" viewBox="0 0 1200 500" role="img" aria-label="Three lit dots on a dark title bar">
+  <rect width="1200" height="500" fill="#00e5ff"/>
+  <g stroke="#0a0a0f" stroke-opacity=".12" stroke-width="2"><line x1="0" y1="0" x2="0" y2="500"/><line x1="60" y1="0" x2="60" y2="500"/><line x1="120" y1="0" x2="120" y2="500"/><line x1="180" y1="0" x2="180" y2="500"/><line x1="240" y1="0" x2="240" y2="500"/><line x1="300" y1="0" x2="300" y2="500"/><line x1="360" y1="0" x2="360" y2="500"/><line x1="420" y1="0" x2="420" y2="500"/><line x1="480" y1="0" x2="480" y2="500"/><line x1="540" y1="0" x2="540" y2="500"/><line x1="600" y1="0" x2="600" y2="500"/><line x1="660" y1="0" x2="660" y2="500"/><line x1="720" y1="0" x2="720" y2="500"/><line x1="780" y1="0" x2="780" y2="500"/><line x1="840" y1="0" x2="840" y2="500"/><line x1="900" y1="0" x2="900" y2="500"/><line x1="960" y1="0" x2="960" y2="500"/><line x1="1020" y1="0" x2="1020" y2="500"/><line x1="1080" y1="0" x2="1080" y2="500"/><line x1="1140" y1="0" x2="1140" y2="500"/><line x1="1200" y1="0" x2="1200" y2="500"/><line x1="0" y1="0" x2="1200" y2="0"/><line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="240" x2="1200" y2="240"/><line x1="0" y1="300" x2="1200" y2="300"/><line x1="0" y1="360" x2="1200" y2="360"/><line x1="0" y1="420" x2="1200" y2="420"/><line x1="0" y1="480" x2="1200" y2="480"/></g>
+  <rect x="0" y="380" width="1200" height="120" fill="#0a0a0f"/>
+  <circle cx="900" cy="440" r="18" fill="#ffb547"/><circle cx="960" cy="440" r="18" fill="#39ff88"/><circle cx="1020" cy="440" r="18" fill="#ff2e88"/>
+  <text x="60" y="300" font-family="Silkscreen, monospace" font-size="130" fill="#0a0a0f">NEON LAB</text>
+  <text x="62" y="455" font-family="JetBrains Mono, monospace" font-size="34" fill="#00e5ff">// null-mode dark</text>
+</svg><figcaption>Image: Null Labs</figcaption></figure>
+    <div class="author"><svg class="ava" viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="256" fill="#ff2e88"/><path fill="#0a0a0f" fill-rule="evenodd" d="M256 70a186 186 0 1 1 0 372a186 186 0 1 1 0-372ZM256 98a158 158 0 1 0 0 316a158 158 0 1 0 0-316ZM249 170h32L196 342h-32ZM316 170h32L263 342h-32Z"/></svg><p><b>Null Labs</b> is a network engineer and homelabber who builds the Null tools at night and is currently compiling an entire operating system by hand.</p></div>
+    <div class="art-body">
+    <p>This morning nullos booted into stock KDE Plasma: blue Breeze, a full-width panel, the default icons. By dinner it looked like the design I approved weeks ago. Almost none of it is a theme you download. It's a folder in the <code>null-pkg</code> repo called <code>nullos-look</code>, an install script, three small commands (<code>null-mode</code>, <code>null-bar</code>, <code>null-desktop</code>) and a set of window decorations.</p>
+    <p>First, though, Konsole and <strong>Null File Phosphor</strong> got built and opened from the menu, which closed out the last "install stuff" step before the fun part.</p>
+    <p class="related"><span>Related /</span> <a href="#log-08">Christmas on Plasma</a></p>
+
+    <h3>Three modes, one command</h3>
+    <p><code>null-mode dark</code>, <code>color</code> or <code>white</code> switches everything at once: a Plasma color scheme with the handoff's exact colors, the UI fonts, the Konsole profile, the wallpaper, the icon theme and the window effects. White is pure black and white, so it also turns off blur and shadows. Halfway through the afternoon I renamed the modes from Focus, Fun and Whiteout to Dark, Color and White; the old names still work. They also replaced KDE's Light, Dark and Automatic boxes in System Settings, which took a small patch to Plasma's Quick Settings page and a sync service so the command line and Settings always agree.</p>
+
+    <h3>The floating bar</h3>
+    <p>One floating bar at the bottom, no top bar: the Null mark start tile, Task View, pinned apps, then two widgets I wrote for it. <strong>Null Stats</strong> is a 2×2 grid of CPU, RAM and temperatures in a monospace font. <strong>Null Levels</strong> stacks volume, brightness and battery with little bars. The tray and status icons are redrawn in each mode's accent, cyan in Dark, built on the machine from KDE's own icons. The bar now slides down when a window covers it.</p>
+    <p>That slide took a detour. KWin reported its slide effect as "not supported". Its source says why: when OpenGL is rendered in software, as in my VM, KWin turns every animation off. There's an override for exactly that:</p>
+<pre><code>KWIN_EFFECTS_FORCE_ANIMATIONS=1</code></pre>
+
+    <h3>Dots that go quiet</h3>
+    <p>For the window buttons I made eight options on a design canvas: rings, discs, neon rings, Windows tiles, bare glyphs, and three Mac-style dot variants. I picked number eight: amber, green and pink dots on the right that are lit in the active window and go grey behind it, with the glyph on hover. They're three KWin Aurorae themes generated by a script, one per mode. Then the window title went too. The bar is just dots now.</p>
+
+    <h3>Glass, like Kali</h3>
+    <p>Konsole lost its toolbars and scrollbar and became tinted glass you can see the wallpaper through. The first try had blur, which smeared the wallpaper into dark haze and looked solid; no blur at 68% is the one. The prompt now has the Null mark between user and host, from <strong>Null Mono</strong>, JetBrains Mono with the mark added as a character. Over SSH it falls back to a plain <code>@</code>. fastfetch shows the Null logo.</p>
+
+    <h3>Things Plasma 6.7 taught me</h3>
+    <p>The system tray isn't a separate containment anymore. My scripts went looking for it for half an hour before I read the config file and found it nested inside the tray widget. Icons lagged one mode behind because I deleted KDE's icon cache while the desktop still had it in memory. The screen size Plasma's scripts report is the size the session started with, not the one you have now. And Konsole ignores the "hide toolbar" setting; it keeps that in its saved window state, so the fix was its own layout file with the toolbars taken out. Next: a Taskbar page in Settings, then the app sandbox.</p>
+    <div class="note"><svg viewBox="-1 -1 16 16" shape-rendering="crispEdges" aria-hidden="true">
+  <rect x="0" y="2" width="1" height="4" fill="#414a62"/><rect x="13" y="2" width="1" height="4" fill="#414a62"/>
+  <rect x="1" y="1" width="12" height="6" fill="#2a3040"/><rect x="1" y="1" width="12" height="1" fill="#414a62"/>
+  <rect x="3" y="3" width="8" height="2" fill="#140f06"/>
+  <rect x="3" y="3" width="3" height="2" fill="#ffb547"/>
+  <rect x="2" y="5.5" width="1" height=".6" fill="#8b92a8"/><rect x="11" y="5.5" width="1" height=".6" fill="#8b92a8"/>
+  <rect x="9" y="5.5" width="1" height=".6" fill="#39ff88"/>
+  <rect x="6" y="7" width="2" height="1" fill="#414a62"/>
+  <rect x="2" y="8" width="10" height="4" fill="#2a3040"/><rect x="2" y="8" width="10" height="1" fill="#414a62"/>
+  <rect x="1" y="8" width="1" height="3" fill="#414a62"/><rect x="12" y="8" width="1" height="3" fill="#414a62"/>
+  <rect x="5" y="9" width="4" height="2" fill="#12141c"/>
+  <rect x="5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="6.5" y="8.6" width=".5" height=".4" fill="#ffb547"/><rect x="8" y="8.6" width=".5" height=".4" fill="#ffb547"/>
+  <rect x="6" y="9.5" width="2" height="1" fill="#ffb547"/>
+  <rect x="2" y="12" width="10" height="2" fill="#414a62"/>
+  <rect x="3" y="12.5" width="1" height="1" fill="#12141c"/><rect x="6.5" y="12.5" width="1" height="1" fill="#12141c"/><rect x="10" y="12.5" width="1" height="1" fill="#12141c"/>
+</svg><p><b>BT-7402:</b> Eight button designs, three dots chosen. I'd have picked the neon rings. Nobody asked.</p></div>
+    </div>
+  </article>
+
   <article class="entry" id="log-08">
     <header class="art-head">
       <h2 class="headline"><a href="#log-08">Christmas on Plasma</a></h2>
@@ -1295,6 +1350,7 @@ $ wget --input-file=wget-list --continue --tries=10 \
   <nav class="archive" aria-label="All posts">
     <h2>All posts</h2>
     <ol>
+      <li><span>Dec 25</span><a href="#log-09">Stock KDE no more</a></li>
       <li><span>Dec 25</span><a href="#log-08">Christmas on Plasma</a></li>
       <li><span>Dec 24</span><a href="#log-07">Qt filled my entire disk</a></li>
       <li><span>Dec 6</span><a href="#log-06">Deciding what it should look like</a></li>
